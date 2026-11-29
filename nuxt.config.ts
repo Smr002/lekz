@@ -1,10 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import { ROUTES } from "./shared/constants/routes";
-import sq from "./i18n/locales/sq.json";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-29",
-  ssr: false,
   devtools: { enabled: true },
 
   modules: ["@pinia/nuxt", "@nuxtjs/i18n", "@vite-pwa/nuxt", "@nuxt/eslint"],
@@ -16,17 +14,35 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
 
   typescript: { strict: true },
+  // Keep the dashboard fallback independent of a separate Nuxt payload file.
+  experimental: { payloadExtraction: false },
 
-  // A SPA build emits no HTML by default. The service worker needs the app shell precached to open offline.
-  nitro: { prerender: { routes: [ROUTES.landing, ROUTES.home], crawlLinks: false } },
+  // Only the public landing page renders on the server. The installed app uses a precached SPA shell.
+  routeRules: {
+    "/**": { ssr: false },
+    [ROUTES.landing]: { ssr: true },
+    ...Object.fromEntries(
+      Object.values(ROUTES)
+        .filter((path) => path !== ROUTES.landing)
+        .map((path) => [path, { headers: { "X-Robots-Tag": "noindex" } }]),
+    ),
+  },
+  nitro: { prerender: { routes: [ROUTES.home], crawlLinks: false } },
+  runtimeConfig: {
+    public: { siteUrl: process.env.APP_URL ?? "" },
+  },
 
   app: {
     head: {
       htmlAttrs: { lang: "sq" },
-      title: sq.landing.meta.title,
-      link: [{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
+      title: "Lekz",
+      link: [
+        { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" },
+        { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+        { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96.png" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      ],
       meta: [
-        { name: "description", content: sq.landing.meta.description },
         {
           name: "viewport",
           content: "width=device-width, initial-scale=1, viewport-fit=cover",
@@ -81,7 +97,8 @@ export default defineNuxtConfig({
     },
     generateSW: {
       navigateFallback: ROUTES.home,
-      navigateFallbackDenylist: [/^\/api\//],
+      navigateFallbackDenylist: [/^\/(?:\?|$)/, /^\/api\//, /^\/(?:robots\.txt|sitemap\.xml)(?:\?|$)/],
+      globIgnores: ["**/lekz-share.png"],
       globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
     },
   },

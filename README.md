@@ -11,6 +11,8 @@ pnpm install
 pnpm dev
 ```
 
+Set `APP_URL` to the public site URL in production. Lekz uses it for authentication, the canonical homepage URL, and the sitemap.
+
 ## Features
 
 Auth (email and password), households with roles, invitations by link, wallets (shared and private), categories,
@@ -34,7 +36,6 @@ from Vercel Cron or a system cron on a VPS. Also call `GET /api/cron/purge` (sam
 | `pnpm dev` / `pnpm build` | Run / build the app |
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | Checks run in CI |
 | `pnpm db:generate` / `pnpm db:migrate` | Create / apply migrations (never run at request time) |
-| `python3 scripts/generate-icons.py` | Regenerate the placeholder app icons in `public/` |
 
 ## Layout
 

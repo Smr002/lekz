@@ -1,12 +1,25 @@
 <script setup lang="ts">
 import { LOCALES } from '#shared/constants/locales'
 import { ROUTES } from '#shared/constants/routes'
+import { siteOrigin } from '#shared/seo/site-url'
+import { amountLocaleKey } from '~/composables/useFormat'
 
 definePageMeta({ layout: false })
+
+// Keep sample amounts consistent between Node and browsers with different Albanian locale data.
+provide(amountLocaleKey, 'en-GB')
 
 const { t } = useI18n()
 const { locale, chooseLocale } = usePreferredLocale()
 const { user } = useAuth()
+const { public: { siteUrl } } = useRuntimeConfig()
+const origin = useState('landing-origin', () =>
+  siteOrigin(import.meta.server ? (process.env.APP_URL ?? siteUrl) : siteUrl),
+)
+const canonicalUrl = computed(() => origin.value ? `${origin.value}${ROUTES.landing}` : undefined)
+const shareImage = computed(() => origin.value ? `${origin.value}/lekz-share.png` : undefined)
+
+useHead(() => ({ link: canonicalUrl.value ? [{ rel: 'canonical', href: canonicalUrl.value }] : [] }))
 
 function changeLanguage(event: Event): void {
   if (!(event.target instanceof HTMLSelectElement)) return
@@ -21,6 +34,14 @@ useSeoMeta({
   ogTitle: () => t('landing.meta.title'),
   ogDescription: () => t('landing.meta.description'),
   ogType: 'website',
+  ogSiteName: () => t('app.name'),
+  ogLocale: 'sq_AL',
+  ogUrl: canonicalUrl,
+  ogImage: shareImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t('landing.preview.caption'),
+  twitterCard: 'summary_large_image',
 })
 </script>
 
