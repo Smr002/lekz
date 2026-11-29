@@ -17,6 +17,10 @@ Auth (email and password), households with roles, invitations by link, wallets (
 free-text entry ("kafe 300"), offline-first transactions with sync, monthly reports, budgets, recurring transactions,
 manual exchange rates with converted totals. Albanian first, English second. iPhone-style PWA.
 
+## Deploying
+
+See [docs/deploy.md](docs/deploy.md) for Neon + Vercel, the smoke-test checklist and the VPS route.
+
 ## Scheduled jobs
 
 Recurring transactions are also created when a member syncs. To create them for everyone on a schedule, set `CRON_SECRET`

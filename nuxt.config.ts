@@ -16,7 +16,7 @@ export default defineNuxtConfig({
   typescript: { strict: true },
 
   // A SPA build emits no HTML by default. The service worker needs the app shell precached to open offline.
-  nitro: { prerender: { routes: ['/'] } },
+  nitro: { prerender: { routes: ['/'], crawlLinks: false } },
 
   app: {
     head: {
