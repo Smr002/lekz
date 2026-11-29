@@ -1,0 +1,36 @@
+import type { HouseholdSummary } from '#shared/types/household'
+import { newId } from '#shared/utils/id'
+import { useDb } from '../db/client'
+import { insertMember, listActiveHouseholds, lockUser } from '../repositories/household-members.repository'
+import { findHouseholdById, insertHousehold } from '../repositories/households.repository'
+import { appError } from '../utils/errors'
+import { requireMembership } from './membership.service'
+
+export interface HouseholdOwner {
+  id: string
+  name: string
+}
+
+/** Idempotent: creates a household named after the user only when they have no active one. */
+export async function ensureDefaultHousehold(owner: HouseholdOwner): Promise<void> {
+  await useDb().transaction(async (tx) => {
+    await lockUser(owner.id, tx)
+    if ((await listActiveHouseholds(owner.id, tx)).length > 0) return
+    const householdId = newId()
+    await insertHousehold({ id: householdId, name: owner.name, createdBy: owner.id }, tx)
+    await insertMember({ householdId, userId: owner.id, role: 'admin' }, tx)
+  })
+}
+
+export async function listHouseholdsForUser(user: HouseholdOwner): Promise<HouseholdSummary[]> {
+  // Self-heals a user whose signup hook did not complete.
+  await ensureDefaultHousehold(user)
+  return listActiveHouseholds(user.id)
+}
+
+export async function getHouseholdForMember(userId: string, householdId: string): Promise<HouseholdSummary> {
+  const role = await requireMembership(userId, householdId)
+  const household = await findHouseholdById(householdId)
+  if (!household) throw appError('NOT_FOUND')
+  return { id: household.id, name: household.name, baseCurrency: household.baseCurrency, role }
+}
