@@ -1,0 +1,3 @@
+export const NOTE_MAX_LENGTH = 500
+export const INVITATION_TTL_DAYS = 7
+export const TOMBSTONE_RETENTION_DAYS = 90
