@@ -1,59 +1,82 @@
-import tailwindcss from '@tailwindcss/vite'
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  compatibilityDate: '2026-11-29',
+  compatibilityDate: "2026-11-29",
   ssr: false,
   devtools: { enabled: true },
 
-  modules: ['@pinia/nuxt', '@nuxtjs/i18n', '@vite-pwa/nuxt', '@nuxt/eslint'],
+  modules: ["@pinia/nuxt", "@nuxtjs/i18n", "@vite-pwa/nuxt", "@nuxt/eslint"],
 
   // Components keep their file names regardless of the folder they live in.
-  components: [{ path: '~/components', pathPrefix: false }],
+  components: [{ path: "~/components", pathPrefix: false }],
 
-  css: ['~/assets/css/main.css'],
+  css: ["~/assets/css/main.css"],
   vite: { plugins: [tailwindcss()] },
 
   typescript: { strict: true },
 
+  // A SPA build emits no HTML by default. The service worker needs the app shell precached to open offline.
+  nitro: { prerender: { routes: ['/'] } },
+
   app: {
     head: {
-      link: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      link: [{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
       meta: [
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'apple-mobile-web-app-capable', content: 'yes' },
-        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
-        { name: 'theme-color', content: '#f2f2f7', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#000000', media: '(prefers-color-scheme: dark)' },
+        {
+          name: "viewport",
+          content: "width=device-width, initial-scale=1, viewport-fit=cover",
+        },
+        { name: "apple-mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+        {
+          name: "theme-color",
+          content: "#edf3f0",
+          media: "(prefers-color-scheme: light)",
+        },
+        {
+          name: "theme-color",
+          content: "#101d19",
+          media: "(prefers-color-scheme: dark)",
+        },
       ],
     },
   },
 
   i18n: {
-    defaultLocale: 'sq',
-    strategy: 'no_prefix',
+    defaultLocale: "sq",
+    strategy: "no_prefix",
     // Albanian is the default; the language the user picks is remembered by plugins/locale.client.ts.
     detectBrowserLanguage: false,
     locales: [
-      { code: 'sq', language: 'sq-AL', name: 'Shqip', file: 'sq.json' },
-      { code: 'en', language: 'en-GB', name: 'English', file: 'en.json' },
+      { code: "sq", language: "sq-AL", name: "Shqip", file: "sq.json" },
+      { code: "en", language: "en-GB", name: "English", file: "en.json" },
     ],
   },
 
   pwa: {
-    registerType: 'autoUpdate',
+    registerType: "autoUpdate",
     manifest: {
-      name: 'Lekz',
-      short_name: 'Lekz',
-      lang: 'sq',
-      display: 'standalone',
-      start_url: '/',
-      background_color: '#f2f2f7',
-      theme_color: '#f2f2f7',
+      name: "Lekz",
+      short_name: "Lekz",
+      lang: "sq",
+      display: "standalone",
+      start_url: "/",
+      background_color: "#edf3f0",
+      theme_color: "#edf3f0",
       icons: [
-        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+        { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        {
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any maskable",
+        },
       ],
     },
-    generateSW: { navigateFallback: '/' },
+    generateSW: {
+      navigateFallback: "/",
+      navigateFallbackDenylist: [/^\/api\//],
+      globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
+    },
   },
-})
+});
