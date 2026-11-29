@@ -7,10 +7,10 @@ const { t } = useI18n()
 
 <template>
   <div class="flex flex-wrap gap-2 text-[13px]">
-    <span class="rounded-full bg-surface px-3 py-1 font-semibold">{{ amountText ?? '—' }}</span>
-    <span class="rounded-full bg-surface px-3 py-1">{{ categoryName ?? t('transactions.uncategorized') }}</span>
-    <span class="rounded-full bg-surface px-3 py-1">{{ dateText }}</span>
-    <span class="rounded-full bg-surface px-3 py-1">{{ walletName ?? '—' }}</span>
+    <span class="rounded-full bg-tint px-3 py-1 font-semibold">{{ amountText ?? '—' }}</span>
+    <span class="rounded-full bg-tint px-3 py-1">{{ categoryName ?? t('transactions.uncategorized') }}</span>
+    <span class="rounded-full bg-tint px-3 py-1">{{ dateText }}</span>
+    <span class="rounded-full bg-tint px-3 py-1">{{ walletName ?? '—' }}</span>
     <p v-if="problem" role="alert" class="w-full text-danger">{{ t(`transactions.problem.${problem}`) }}</p>
   </div>
 </template>

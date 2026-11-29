@@ -44,12 +44,12 @@ watch(activeWallets, (wallets) => {
     <UiTextField v-model="note" :label="t('transactions.note')" />
     <UiSelect v-model="frequency" :label="t('recurring.frequency')" :options="frequencyOptions" />
     <label class="block">
-      <span class="mb-1 block px-1 text-[13px] text-secondary">{{ t('recurring.startsOn') }}</span>
-      <input v-model="startsOn" type="date" class="min-h-11 w-full rounded-xl bg-surface px-4 py-2.5 text-[17px]">
+      <span class="field-label">{{ t('recurring.startsOn') }}</span>
+      <input v-model="startsOn" type="date" class="field">
     </label>
     <label class="block">
-      <span class="mb-1 block px-1 text-[13px] text-secondary">{{ t('recurring.endsOn') }}</span>
-      <input v-model="endsOn" type="date" class="min-h-11 w-full rounded-xl bg-surface px-4 py-2.5 text-[17px]">
+      <span class="field-label">{{ t('recurring.endsOn') }}</span>
+      <input v-model="endsOn" type="date" class="field">
     </label>
     <label v-if="canMakePrivate" class="flex items-center gap-2 px-1 text-[15px]">
       <input v-model="isPrivate" type="checkbox" class="h-5 w-5">

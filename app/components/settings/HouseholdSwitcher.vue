@@ -8,9 +8,9 @@ const { t } = useI18n()
 
 <template>
   <IosGroup :title="t('settings.households')">
-    <button v-for="household in households" :key="household.id" type="button" class="block w-full text-left active:bg-separator" @click="emit('select', household.id)">
+    <button v-for="household in households" :key="household.id" type="button" class="row-control" :aria-pressed="household.id === currentId" @click="emit('select', household.id)">
       <IosRow :title="household.name" :subtitle="t(`roles.${household.role}`)">
-        <template #trailing><span v-if="household.id === currentId" class="text-accent">✓</span></template>
+        <template #trailing><span v-if="household.id === currentId" class="text-accent" aria-hidden="true">✓</span></template>
       </IosRow>
     </button>
   </IosGroup>

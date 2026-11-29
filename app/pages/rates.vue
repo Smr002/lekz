@@ -7,7 +7,7 @@ const rates = useRates()
 </script>
 
 <template>
-  <IosPage :title="t('rates.title')">
+  <IosPage from-more :title="t('rates.title')">
     <p class="px-1 text-[15px] text-secondary">{{ t('rates.explain') }}</p>
     <IosGroup v-if="rates.history.value.length > 0">
       <IosRow
@@ -18,9 +18,9 @@ const rates = useRates()
         :value="`${microToInputText(rate.rateMicro)} ALL`"
       />
     </IosGroup>
-    <p v-else class="rounded-xl bg-surface px-4 py-6 text-center text-secondary">{{ t('rates.empty') }}</p>
-    <section v-if="rates.canManage.value" class="space-y-3">
-      <h2 class="px-1 text-[13px] uppercase tracking-wide text-secondary">{{ t('rates.add') }}</h2>
+    <p v-else class="empty-state">{{ t('rates.empty') }}</p>
+    <section v-if="rates.canManage.value" class="panel space-y-4 p-4 sm:p-5">
+      <h2 class="section-title">{{ t('rates.add') }}</h2>
       <RateForm :pending="rates.pending.value" :form-error="rates.errorMessage.value" :rate-error="rates.rateError.value" @submit="rates.setRate" />
     </section>
   </IosPage>

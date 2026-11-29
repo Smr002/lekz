@@ -53,8 +53,8 @@ function submit(): void {
         <UiSelect v-model="categoryId" :label="t('transactions.category')" :options="categoryOptions" />
         <UiTextField v-model="note" :label="t('transactions.note')" :error="fieldErrors.note" />
         <label class="block">
-          <span class="mb-1 block px-1 text-[13px] text-secondary">{{ t('transactions.date') }}</span>
-          <input v-model="occurredOn" type="date" class="min-h-11 w-full rounded-xl bg-surface px-4 py-2.5 text-[17px]">
+          <span class="field-label">{{ t('transactions.date') }}</span>
+          <input v-model="occurredOn" type="date" class="field">
         </label>
         <label v-if="!transaction.isPrivate" class="flex items-center gap-2 px-1 text-[15px]">
           <input v-model="isPrivate" type="checkbox" class="h-5 w-5" disabled>

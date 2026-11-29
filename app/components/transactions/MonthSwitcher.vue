@@ -6,9 +6,13 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="flex items-center justify-between rounded-xl bg-surface px-2">
-    <button type="button" class="min-h-11 min-w-11 text-[20px] text-accent" :aria-label="t('common.previous')" @click="emit('previous')">‹</button>
-    <p class="text-[17px] font-semibold capitalize">{{ monthLabel(month) }}</p>
-    <button type="button" class="min-h-11 min-w-11 text-[20px] text-accent" :aria-label="t('common.next')" @click="emit('next')">›</button>
+  <div class="panel flex items-center justify-between gap-2 p-1.5">
+    <button type="button" class="action-link min-w-11 bg-tint" :aria-label="t('common.previous')" @click="emit('previous')">
+      <span aria-hidden="true" class="text-2xl leading-none">‹</span>
+    </button>
+    <p class="text-center text-base font-bold capitalize" aria-live="polite">{{ monthLabel(month) }}</p>
+    <button type="button" class="action-link min-w-11 bg-tint" :aria-label="t('common.next')" @click="emit('next')">
+      <span aria-hidden="true" class="text-2xl leading-none">›</span>
+    </button>
   </div>
 </template>

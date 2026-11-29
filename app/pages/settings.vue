@@ -9,7 +9,8 @@ async function create(name: string): Promise<void> {
 </script>
 
 <template>
-  <IosPage :title="t('nav.settings')">
+  <IosPage from-more :title="t('nav.settings')">
+    <IncomeSettings />
     <LanguagePicker :locale="settings.locale.value" @choose="settings.chooseLocale" />
     <BaseCurrencyPicker v-if="settings.canManageHousehold.value && settings.current.value" :currency="settings.current.value.baseCurrency" @choose="settings.chooseBaseCurrency" />
     <HouseholdSwitcher :households="settings.households.value" :current-id="settings.currentId.value" @select="settings.select" />

@@ -17,17 +17,17 @@ const roleModel = computed({
   <div>
     <IosRow :title="member.name + (member.isYou ? ` (${t('members.you')})` : '')" :subtitle="member.email ?? undefined">
       <template #trailing>
-        <select v-if="canManage" v-model="roleModel" class="rounded-lg bg-canvas px-2 py-1 text-[15px]" :aria-label="t('members.role')">
+        <select v-if="canManage" v-model="roleModel" class="field min-h-11" :aria-label="t('members.role')">
           <option v-for="role in HOUSEHOLD_ROLES" :key="role" :value="role">{{ t(`roles.${role}`) }}</option>
         </select>
         <span v-else class="text-[15px] text-secondary">{{ t(`roles.${member.role}`) }}</span>
       </template>
     </IosRow>
-    <div v-if="canManage || member.isYou" class="px-4 pb-2 text-[15px]">
-      <button v-if="!isConfirming" type="button" class="text-danger" @click="isConfirming = true">
+    <div v-if="canManage || member.isYou" class="px-2 pb-2">
+      <button v-if="!isConfirming" type="button" class="action-link text-danger" @click="isConfirming = true">
         {{ member.isYou ? t('members.leave') : t('members.remove') }}
       </button>
-      <button v-else type="button" class="font-semibold text-danger" @click="emit('remove')">{{ t('common.confirm') }}</button>
+      <button v-else type="button" class="action-link text-danger" @click="emit('remove')">{{ t('common.confirm') }}</button>
     </div>
   </div>
 </template>

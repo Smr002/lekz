@@ -10,8 +10,8 @@ const { categoryById } = useReferenceData()
 <template>
   <IosGroup :title="`${t('reports.byCategory')} · ${breakdown.currency}`">
     <div v-for="entry in breakdown.entries" :key="entry.categoryId ?? 'none'" class="space-y-1.5 px-4 py-2.5">
-      <div class="flex justify-between text-[17px]">
-        <span class="truncate">{{ categoryById.get(entry.categoryId ?? '')?.name ?? t('transactions.uncategorized') }}</span>
+      <div class="flex flex-wrap justify-between gap-x-3 text-sm font-semibold">
+        <span class="min-w-0 wrap-anywhere">{{ categoryById.get(entry.categoryId ?? '')?.name ?? t('transactions.uncategorized') }}</span>
         <span class="tabular-nums">{{ money(entry.totalMinor, breakdown.currency) }}</span>
       </div>
       <ProgressBar :ratio="entry.share" />

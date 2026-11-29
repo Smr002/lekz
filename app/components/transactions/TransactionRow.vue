@@ -21,9 +21,19 @@ const amount = computed(() => {
 
 <template>
   <IosRow :title="title" :subtitle="subtitle" :value="amount" :value-class="isIncome ? 'text-success' : ''">
-    <template #trailing>
-      <span v-if="transaction.dirty" class="text-[12px] text-secondary" :aria-label="t('sync.pending')">●</span>
-      <span v-else-if="transaction.isPrivate" class="text-[12px]" :aria-label="t('transactions.private')">🔒</span>
+    <template #leading>
+      <span
+        class="grid size-9 place-items-center rounded-xl text-lg"
+        :class="isIncome ? 'bg-tint text-success' : 'bg-danger/10 text-danger'"
+        aria-hidden="true"
+      >{{ isIncome ? '↗' : '↘' }}</span>
+    </template>
+    <template v-if="transaction.dirty || transaction.isPrivate" #trailing>
+      <span v-if="transaction.dirty" role="img" class="text-xs text-secondary" :aria-label="t('sync.pending')">●</span>
+      <svg v-if="transaction.isPrivate" role="img" :aria-label="t('transactions.private')" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" class="size-4 text-secondary">
+        <rect x="4.5" y="8.5" width="11" height="8" rx="2" />
+        <path d="M7 8.5v-2a3 3 0 0 1 6 0v2" />
+      </svg>
     </template>
   </IosRow>
 </template>

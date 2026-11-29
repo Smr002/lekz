@@ -11,18 +11,28 @@ const recentDays = computed(() => days.value.slice(0, 2))
 </script>
 
 <template>
-  <IosPage :title="current?.name ?? t('app.name')">
+  <IosPage wide :title="current?.name ?? t('app.name')">
     <SyncBadge />
     <p v-if="errorMessage" role="alert" class="text-danger">{{ errorMessage }}</p>
-    <QuickEntry />
-    <section class="space-y-2">
-      <h2 class="px-1 text-[13px] uppercase tracking-wide text-secondary">{{ monthLabel(month) }}</h2>
-      <SummaryCard :totals="totals" />
-    </section>
-    <TransactionList :days="recentDays" @select="editor.open" />
-    <NuxtLink v-if="days.length > 0" :to="ROUTES.transactions" class="block text-center text-[17px] text-accent">
-      {{ t('transactions.seeAll') }}
-    </NuxtLink>
+    <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div class="min-w-0 space-y-6">
+        <QuickEntry />
+        <section class="space-y-2">
+          <h2 class="section-title">{{ monthLabel(month) }}</h2>
+          <SummaryCard :totals="totals" />
+        </section>
+      </div>
+      <section v-if="recentDays.length" class="min-w-0 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-x-2">
+          <h2 class="px-1 text-xl font-bold tracking-tight">{{ t('transactions.recentActivity') }}</h2>
+          <NuxtLink :to="ROUTES.transactions" class="action-link">
+            {{ t('transactions.seeAll') }}
+            <span aria-hidden="true">›</span>
+          </NuxtLink>
+        </div>
+        <TransactionList :days="recentDays" @select="editor.open" />
+      </section>
+    </div>
     <TransactionEditSheet
       v-if="editor.selected.value"
       :transaction="editor.selected.value"

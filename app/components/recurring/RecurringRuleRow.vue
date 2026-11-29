@@ -18,9 +18,9 @@ const amount = computed(() => (wallet.value ? money(props.rule.amountMinor, wall
 <template>
   <div>
     <IosRow :title="title" :subtitle="`${t(`recurring.frequencies.${rule.frequency}`)} · ${next}`" :value="amount" :value-class="rule.type === 'income' ? 'text-success' : ''" />
-    <div v-if="canDelete" class="px-4 pb-2 text-[15px]">
-      <button v-if="!isConfirming" type="button" class="text-danger" @click="isConfirming = true">{{ t('common.delete') }}</button>
-      <button v-else type="button" class="font-semibold text-danger" @click="emit('remove')">{{ t('common.confirm') }}</button>
+    <div v-if="canDelete" class="px-2 pb-2">
+      <button v-if="!isConfirming" type="button" class="action-link text-danger" @click="isConfirming = true">{{ t('common.delete') }}</button>
+      <button v-else type="button" class="action-link text-danger" @click="emit('remove')">{{ t('common.confirm') }}</button>
     </div>
   </div>
 </template>

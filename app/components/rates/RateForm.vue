@@ -17,8 +17,8 @@ const rateDate = ref(localIsoDate(new Date()))
     <UiSelect v-model="currency" :label="t('wallets.fields.currency')" :options="options" />
     <UiTextField v-model="rate" :label="t('rates.inAll', { currency })" inputmode="decimal" :error="rateError ?? undefined" />
     <label class="block">
-      <span class="mb-1 block px-1 text-[13px] text-secondary">{{ t('transactions.date') }}</span>
-      <input v-model="rateDate" type="date" class="min-h-11 w-full rounded-xl bg-surface px-4 py-2.5 text-[17px]">
+      <span class="field-label">{{ t('transactions.date') }}</span>
+      <input v-model="rateDate" type="date" class="field">
     </label>
     <p v-if="formError" role="alert" class="text-[13px] text-danger">{{ formError }}</p>
     <UiButton type="submit" :loading="pending">{{ t('rates.save') }}</UiButton>

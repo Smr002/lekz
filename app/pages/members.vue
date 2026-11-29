@@ -23,9 +23,9 @@ const expiry = (iso: string) => new Intl.DateTimeFormat(locale.value, { day: 'nu
 </script>
 
 <template>
-  <IosPage :title="t('nav.members')">
+  <IosPage from-more :title="t('nav.members')">
     <template #action>
-      <button v-if="canManage" type="button" class="pb-1 text-[17px] font-semibold text-accent" @click="isInviting = true">
+      <button v-if="canManage" type="button" class="action-link bg-tint" @click="isInviting = true">
         {{ t('members.invite') }}
       </button>
     </template>
@@ -43,7 +43,7 @@ const expiry = (iso: string) => new Intl.DateTimeFormat(locale.value, { day: 'nu
     <IosGroup v-if="canManage && invitations.length > 0" :title="t('members.pending')">
       <IosRow v-for="invitation in invitations" :key="invitation.id" :title="t(`roles.${invitation.role}`)" :subtitle="t('members.expires', { date: expiry(invitation.expiresAt) })">
         <template #trailing>
-          <button type="button" class="text-[15px] text-danger" @click="membersState.revoke(invitation.id)">{{ t('members.revoke') }}</button>
+          <button type="button" class="action-link text-danger" @click="membersState.revoke(invitation.id)">{{ t('members.revoke') }}</button>
         </template>
       </IosRow>
     </IosGroup>

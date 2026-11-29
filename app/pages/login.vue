@@ -9,7 +9,7 @@ const { pending, formError, fieldErrors, submit } = useLoginForm()
 </script>
 
 <template>
-  <IosPage :title="t('auth.login.title')">
+  <IosPage class="!px-0 !pt-6 !pb-0" :title="t('auth.login.title')">
     <AuthLoginForm :pending="pending" :form-error="formError" :field-errors="fieldErrors" @submit="submit" />
     <p class="text-center text-[15px]">
       {{ t('auth.login.noAccount') }}

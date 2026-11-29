@@ -12,7 +12,7 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
 </script>
 
 <template>
-  <IosPage :title="t('wallets.title')">
+  <IosPage from-more :title="t('wallets.title')">
     <p v-if="wallets.errorMessage.value" role="alert" class="text-danger">{{ wallets.errorMessage.value }}</p>
     <WalletList
       :wallets="wallets.activeWallets.value"
@@ -27,8 +27,8 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
       @rename="(id, name) => wallets.update(id, { name })"
       @unarchive="(id) => wallets.update(id, { archived: false })"
     />
-    <section v-if="canCreate" class="space-y-3">
-      <h2 class="px-1 text-[13px] uppercase tracking-wide text-secondary">{{ t('wallets.add') }}</h2>
+    <section v-if="canCreate" class="panel space-y-4 p-4 sm:p-5">
+      <h2 class="section-title">{{ t('wallets.add') }}</h2>
       <WalletForm
         :key="formKey"
         :pending="form.pending.value"

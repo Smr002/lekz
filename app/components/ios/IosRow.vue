@@ -3,13 +3,13 @@ defineProps<{ title: string; subtitle?: string; value?: string; valueClass?: str
 </script>
 
 <template>
-  <div class="flex min-h-[44px] items-center gap-3 px-4 py-2">
+  <div class="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2.5 sm:px-4">
     <div v-if="$slots.leading" class="shrink-0"><slot name="leading" /></div>
     <div class="min-w-0 flex-1">
-      <p class="truncate text-[17px]">{{ title }}</p>
-      <p v-if="subtitle" class="truncate text-[13px] text-secondary">{{ subtitle }}</p>
+      <p class="text-[15px] leading-snug font-semibold break-words">{{ title }}</p>
+      <p v-if="subtitle" class="mt-0.5 text-[13px] leading-snug break-words text-secondary">{{ subtitle }}</p>
     </div>
-    <p v-if="value" class="shrink-0 text-[17px] tabular-nums" :class="valueClass">{{ value }}</p>
-    <div v-if="$slots.trailing" class="shrink-0"><slot name="trailing" /></div>
+    <p v-if="value" class="text-sm font-semibold tabular-nums" :class="valueClass">{{ value }}</p>
+    <div v-if="$slots.trailing" class="flex flex-wrap items-center gap-x-2"><slot name="trailing" /></div>
   </div>
 </template>

@@ -10,7 +10,7 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
 </script>
 
 <template>
-  <IosPage :title="t('categories.title')">
+  <IosPage from-more :title="t('categories.title')">
     <p v-if="categories.errorMessage.value" role="alert" class="text-danger">{{ categories.errorMessage.value }}</p>
     <CategoryList
       :title="t('categories.kinds.expense')"
@@ -26,8 +26,8 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
       @rename="(id, name) => categories.rename(id, { name })"
       @remove="categories.remove"
     />
-    <section v-if="categories.canManage.value" class="space-y-3">
-      <h2 class="px-1 text-[13px] uppercase tracking-wide text-secondary">{{ t('categories.add') }}</h2>
+    <section v-if="categories.canManage.value" class="panel space-y-4 p-4 sm:p-5">
+      <h2 class="section-title">{{ t('categories.add') }}</h2>
       <CategoryForm
         :key="formKey"
         :pending="form.pending.value"

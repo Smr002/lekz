@@ -10,9 +10,9 @@ const expenseCategories = computed(() => categories.value.filter((category) => c
 </script>
 
 <template>
-  <IosPage :title="t('nav.budgets')">
+  <IosPage from-more :title="t('nav.budgets')">
     <template #action>
-      <button v-if="canManage" type="button" class="pb-1 text-[17px] font-semibold text-accent" @click="editor.open(null)">{{ t('budgets.add') }}</button>
+      <button v-if="canManage" type="button" class="action-link bg-tint" @click="editor.open(null)">{{ t('budgets.add') }}</button>
     </template>
     <MonthSwitcher :month="month" @previous="reports.previous" @next="reports.next" />
     <IosGroup v-if="progress.length > 0">
@@ -24,7 +24,7 @@ const expenseCategories = computed(() => categories.value.filter((category) => c
         @edit="editor.open({ categoryId: entry.categoryId, currency: entry.currency, amountMinor: entry.budgetMinor })"
       />
     </IosGroup>
-    <p v-else class="rounded-xl bg-surface px-4 py-6 text-center text-secondary">{{ t(budgets.length > 0 ? 'budgets.noneThisMonth' : 'budgets.empty') }}</p>
+    <p v-else class="empty-state">{{ t(budgets.length > 0 ? 'budgets.noneThisMonth' : 'budgets.empty') }}</p>
     <p class="px-1 text-[13px] text-secondary">{{ t('budgets.privacyNote') }}</p>
     <BudgetSheet
       v-if="editor.isOpen.value"

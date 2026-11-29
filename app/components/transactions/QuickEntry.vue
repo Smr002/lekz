@@ -1,6 +1,6 @@
 <script setup lang="ts">
-
 const { t } = useI18n()
+const inputId = useId()
 const { money, shortDate } = useFormat()
 const entry = useQuickEntry()
 const { text, isPrivate, categoryChoice, walletChoice, parsed, wallet, categories, canSave, problem } = entry
@@ -22,19 +22,22 @@ const walletModel = computed({
   set: (value: string) => (walletChoice.value = value),
 })
 const canMakePrivate = computed(() => wallet.value?.isShared === true)
-
 </script>
 
 <template>
-  <form v-if="entry.canCreate.value" class="space-y-3" @submit.prevent="entry.save()">
+  <form v-if="entry.canCreate.value" class="panel space-y-3 p-4 sm:p-5" @submit.prevent="entry.save()">
+    <label :for="inputId" class="flex items-center gap-2.5 text-base font-bold">
+      <span class="grid size-8 place-items-center rounded-xl bg-tint text-xl leading-none text-accent" aria-hidden="true">+</span>
+      {{ t('transactions.quickEntry') }}
+    </label>
     <input
+      :id="inputId"
       v-model="text"
       type="text"
       enterkeyhint="done"
       autocapitalize="none"
       :placeholder="t('transactions.placeholder')"
-      :aria-label="t('transactions.placeholder')"
-      class="min-h-[52px] w-full rounded-xl bg-surface px-4 text-[19px] outline-none"
+      class="field min-h-13 bg-canvas"
     >
     <template v-if="text.trim() !== ''">
       <QuickEntryPreview
@@ -44,7 +47,7 @@ const canMakePrivate = computed(() => wallet.value?.isShared === true)
         :wallet-name="wallet?.name ?? null"
         :problem="problem"
       />
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid gap-3 min-[400px]:grid-cols-2">
         <UiSelect v-model="categoryModel" :label="t('transactions.category')" :options="categoryOptions" />
         <UiSelect v-model="walletModel" :label="t('transactions.wallet')" :options="walletOptions" />
       </div>

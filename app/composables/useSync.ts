@@ -49,6 +49,7 @@ export function useSyncLifecycle(): void {
   const { currentId } = storeToRefs(useHouseholdStore())
   const { syncNow } = useSync()
   const { ensureLoaded } = useHouseholds()
+  const { load: loadIncome } = useIncome()
   let timer: ReturnType<typeof setInterval> | undefined
 
   const syncWhenVisible = () => {
@@ -58,6 +59,7 @@ export function useSyncLifecycle(): void {
   watch(currentId, () => void syncNow())
   onMounted(async () => {
     await ensureLoaded()
+    void loadIncome()
     window.addEventListener('online', syncWhenVisible)
     document.addEventListener('visibilitychange', syncWhenVisible)
     timer = setInterval(syncWhenVisible, SYNC_INTERVAL_MS)

@@ -18,8 +18,8 @@ function saveName(): void {
 <template>
   <div>
     <form v-if="isEditing" class="flex min-h-[44px] items-center gap-3 px-4 py-2" @submit.prevent="saveName">
-      <input v-model="draftName" class="min-w-0 flex-1 bg-transparent text-[17px] outline-none" :aria-label="t('wallets.fields.name')">
-      <button type="submit" class="text-[17px] font-semibold text-accent">{{ t('common.save') }}</button>
+      <input v-model="draftName" class="field flex-1" :aria-label="t('wallets.fields.name')">
+      <button type="submit" class="action-link">{{ t('common.save') }}</button>
     </form>
     <IosRow
       v-else
@@ -27,10 +27,10 @@ function saveName(): void {
       :subtitle="wallet.isShared ? t('wallets.shared') : t('wallets.private')"
       :value="money(wallet.openingBalanceMinor, wallet.currency)"
     />
-    <div v-if="canManage && !isEditing" class="flex gap-5 px-4 pb-2 text-[15px]">
-      <button type="button" class="text-accent" @click="isEditing = true">{{ t('common.rename') }}</button>
-      <button v-if="wallet.archivedAt === null" type="button" class="text-secondary" @click="emit('archive')">{{ t('wallets.archive') }}</button>
-      <button v-else type="button" class="text-secondary" @click="emit('unarchive')">{{ t('wallets.unarchive') }}</button>
+    <div v-if="canManage && !isEditing" class="flex flex-wrap gap-1 px-2 pb-2">
+      <button type="button" class="action-link" @click="isEditing = true">{{ t('common.rename') }}</button>
+      <button v-if="wallet.archivedAt === null" type="button" class="action-link text-secondary" @click="emit('archive')">{{ t('wallets.archive') }}</button>
+      <button v-else type="button" class="action-link text-secondary" @click="emit('unarchive')">{{ t('wallets.unarchive') }}</button>
     </div>
   </div>
 </template>

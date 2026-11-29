@@ -6,7 +6,7 @@ const name = ref('')
 </script>
 
 <template>
-  <form class="space-y-3" novalidate @submit.prevent="emit('submit', name)">
+  <form class="panel space-y-3 p-4 sm:p-5" novalidate @submit.prevent="emit('submit', name)">
     <UiTextField v-model="name" :label="t('settings.newHousehold')" :error="nameError ?? undefined" />
     <p v-if="formError" role="alert" class="text-[13px] text-danger">{{ formError }}</p>
     <UiButton type="submit" :loading="pending">{{ t('settings.createHousehold') }}</UiButton>

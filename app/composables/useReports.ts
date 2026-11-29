@@ -2,6 +2,7 @@ import { monthOf, localIsoDate, monthRange, shiftMonth } from '#shared/dates/mon
 import { budgetProgress } from '#shared/reports/budgets'
 import { categoryBreakdown } from '#shared/reports/breakdown'
 import { convertedTotals } from '#shared/reports/converted'
+import { incomeUsage } from '#shared/reports/income-usage'
 import { summarizeByCurrency } from '#shared/reports/summary'
 import { monthlyTrend } from '#shared/reports/trend'
 import type { LocalTransaction } from '~/db/lekz-db'
@@ -15,6 +16,8 @@ export function useReports() {
   const { budgets } = useBudgets()
   const { rates } = useRates()
   const { current } = storeToRefs(useHouseholdStore())
+  const { user } = useAuth()
+  const { income } = useIncome()
   const month = useState('selected-month', () => monthOf(localIsoDate(new Date())))
 
   const { data: rows } = useLiveQuery(
@@ -36,6 +39,13 @@ export function useReports() {
     const needsConversion = totals.value.length > 1 || (totals.value[0] !== undefined && totals.value[0].currency !== base)
     return base && needsConversion ? convertedTotals(inMonth.value, currencyOf, base, rates.value) : null
   })
+  /** Personal income against the person's own expenses; family spending would make the share meaningless. */
+  const usage = computed(() => {
+    const { amountMinor, currency } = income.value
+    if (amountMinor === null || currency === null || !user.value) return null
+    const own = inMonth.value.filter((row) => row.createdBy === user.value?.id)
+    return incomeUsage(own, currencyOf, amountMinor, currency, rates.value)
+  })
   const expenseBreakdown = computed(() => categoryBreakdown(inMonth.value, 'expense', currencyOf))
   const trendFor = (currency: Parameters<typeof monthlyTrend>[1]) =>
     monthlyTrend(rows.value, currency, currencyOf, month.value, TREND_MONTHS)
@@ -54,5 +64,5 @@ export function useReports() {
   const previous = () => (month.value = shiftMonth(month.value, -1))
   const next = () => (month.value = shiftMonth(month.value, 1))
 
-  return { month, totals, converted, expenseBreakdown, progress, trendFor, previous, next }
+  return { month, totals, converted, usage, expenseBreakdown, progress, trendFor, previous, next }
 }
