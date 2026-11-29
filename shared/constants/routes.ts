@@ -7,6 +7,7 @@ export const ROUTES = {
   categories: '/categories',
   budgets: '/budgets',
   recurring: '/recurring',
+  rates: '/rates',
   members: '/members',
   settings: '/settings',
   join: '/join',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { localIsoDate, monthRange, shiftMonth } from '#shared/dates/month'
+import { APP_TIME_ZONE } from '#shared/constants/recurring'
+import { isoDateInZone, localIsoDate, monthRange, shiftMonth } from '#shared/dates/month'
 import { resolveWallet } from '#shared/parser/resolve-wallet'
 import { groupByDate, netMinor, summarizeByCurrency } from '#shared/reports/summary'
 
@@ -18,6 +19,12 @@ describe('month helpers', () => {
 
   it('formats a local date without timezone drift', () => {
     expect(localIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+  })
+
+  it('knows the date in another time zone', () => {
+    const lateEveningUtc = new Date('2026-06-30T23:30:00Z')
+    expect(isoDateInZone(lateEveningUtc, 'UTC')).toBe('2026-06-30')
+    expect(isoDateInZone(lateEveningUtc, APP_TIME_ZONE)).toBe('2026-07-01')
   })
 
   it('rejects malformed months', () => {

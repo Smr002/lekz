@@ -45,3 +45,18 @@ describe('can: modifying transactions', () => {
     expect(can('admin', 'transaction:delete', { isPrivate: true })).toBe(false)
   })
 })
+
+describe('can: recurring rules', () => {
+  it('lets admins and members create, but not viewers', () => {
+    expect(can('admin', 'recurring:create')).toBe(true)
+    expect(can('member', 'recurring:create')).toBe(true)
+    expect(can('viewer', 'recurring:create')).toBe(false)
+  })
+
+  it('lets admins delete any shared rule and members only their own', () => {
+    expect(can('admin', 'recurring:delete', { isCreator: false })).toBe(true)
+    expect(can('member', 'recurring:delete', { isCreator: true })).toBe(true)
+    expect(can('member', 'recurring:delete', { isCreator: false })).toBe(false)
+    expect(can('admin', 'recurring:delete', { isCreator: false, isPrivate: true })).toBe(false)
+  })
+})

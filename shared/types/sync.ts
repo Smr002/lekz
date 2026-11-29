@@ -1,5 +1,7 @@
 import type { SyncRejectionReason } from '../constants/sync'
+import type { BudgetDto } from './budget'
 import type { CategoryDto } from './category'
+import type { RateDto } from './rate'
 import type { TransactionDto } from './transaction'
 import type { WalletDto } from './wallet'
 
@@ -17,6 +19,8 @@ export interface PullResponse {
   transactions: Synced<TransactionDto>[]
   wallets: Synced<WalletDto>[]
   categories: Synced<CategoryDto>[]
+  budgets: Synced<BudgetDto>[]
+  rates: Synced<RateDto>[]
   nextCursor: number
   hasMore: boolean
 }

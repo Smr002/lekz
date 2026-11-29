@@ -27,3 +27,8 @@ export function shiftMonth(month: string, delta: number): string {
   const year = Math.floor(index / MONTHS_PER_YEAR)
   return `${year}-${String((index % MONTHS_PER_YEAR) + 1).padStart(2, '0')}`
 }
+
+/** The calendar date in a given time zone, e.g. what day it already is in Tirana. */
+export function isoDateInZone(date: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+}
