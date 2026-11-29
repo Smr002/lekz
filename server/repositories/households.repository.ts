@@ -32,3 +32,8 @@ export async function reserveSeq(householdId: string, count: number, executor: D
   if (!row) throw appError('NOT_FOUND')
   return row.changeSeq - count + 1
 }
+
+/** Serializes membership changes in one household until the surrounding transaction ends. */
+export async function lockHousehold(householdId: string, executor: DbExecutor): Promise<void> {
+  await executor.select({ id: households.id }).from(households).where(eq(households.id, householdId)).for('update')
+}
