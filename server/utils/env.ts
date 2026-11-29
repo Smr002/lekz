@@ -8,6 +8,8 @@ const envSchema = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().positive().default(DEFAULT_DATABASE_POOL_MAX),
   AUTH_SECRET: z.string().min(MIN_AUTH_SECRET_LENGTH),
   APP_URL: z.url(),
+  /** Enables the scheduled-jobs endpoint; leave unset to disable it. */
+  CRON_SECRET: z.string().min(MIN_AUTH_SECRET_LENGTH).optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

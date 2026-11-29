@@ -37,3 +37,12 @@ export async function reserveSeq(householdId: string, count: number, executor: D
 export async function lockHousehold(householdId: string, executor: DbExecutor): Promise<void> {
   await executor.select({ id: households.id }).from(households).where(eq(households.id, householdId)).for('update')
 }
+
+export async function updateHouseholdRow(
+  householdId: string,
+  patch: Partial<Pick<typeof households.$inferSelect, 'name' | 'baseCurrency'>>,
+  executor: DbExecutor = useDb(),
+) {
+  const [row] = await executor.update(households).set(patch).where(eq(households.id, householdId)).returning()
+  return row
+}

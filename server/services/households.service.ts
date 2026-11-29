@@ -1,8 +1,11 @@
+import { can } from '#shared/authorization/can'
+import type { updateHouseholdSchema } from '#shared/schemas/rate'
+import type { z } from 'zod'
 import type { HouseholdSummary } from '#shared/types/household'
 import { newId } from '#shared/utils/id'
 import { useDb, type DbTransaction } from '../db/client'
 import { insertMember, listActiveHouseholds, lockUser } from '../repositories/household-members.repository'
-import { findHouseholdById, insertHousehold } from '../repositories/households.repository'
+import { findHouseholdById, insertHousehold, updateHouseholdRow } from '../repositories/households.repository'
 import { appError } from '../utils/errors'
 import { seedHouseholdDefaults } from './household-seed.service'
 import { requireMembership } from './membership.service'
@@ -49,4 +52,16 @@ export async function getHouseholdForMember(userId: string, householdId: string)
   const household = await findHouseholdById(householdId)
   if (!household) throw appError('NOT_FOUND')
   return { id: household.id, name: household.name, baseCurrency: household.baseCurrency, role }
+}
+
+export async function updateHousehold(
+  userId: string,
+  householdId: string,
+  patch: z.infer<typeof updateHouseholdSchema>,
+): Promise<HouseholdSummary> {
+  const role = await requireMembership(userId, householdId)
+  if (!can(role, 'household:manage-members')) throw appError('FORBIDDEN')
+  const updated = await updateHouseholdRow(householdId, patch)
+  if (!updated) throw appError('NOT_FOUND')
+  return { id: updated.id, name: updated.name, baseCurrency: updated.baseCurrency, role }
 }

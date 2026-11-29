@@ -1,13 +1,12 @@
 import { sql } from 'drizzle-orm'
-import { bigint, boolean, check, date, foreignKey, index, pgEnum, pgTable, text, uuid } from 'drizzle-orm/pg-core'
-import { TRANSACTION_TYPES } from '../../../shared/constants/transactions'
+import { bigint, boolean, check, date, foreignKey, index, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import { NOTE_MAX_LENGTH } from '../../../shared/constants/limits'
 import { users } from './auth'
 import { categories } from './categories'
 import { syncColumns } from './_helpers'
+import { recurringRules } from './recurring'
+import { transactionType } from './transaction-type'
 import { wallets } from './wallets'
-
-export const transactionType = pgEnum('transaction_type', TRANSACTION_TYPES)
 
 export const transactions = pgTable(
   'transactions',
@@ -29,6 +28,8 @@ export const transactions = pgTable(
     updatedBy: uuid()
       .notNull()
       .references(() => users.id, { onDelete: 'restrict' }),
+    /** Set on rows generated from a recurring rule. */
+    recurringRuleId: uuid().references(() => recurringRules.id, { onDelete: 'restrict' }),
     ...syncColumns(),
   },
   (t) => [
@@ -36,6 +37,10 @@ export const transactions = pgTable(
     foreignKey({ columns: [t.categoryId, t.householdId], foreignColumns: [categories.id, categories.householdId] }),
     check('transactions_amount_positive', sql`${t.amountMinor} > 0`),
     check('transactions_note_length', sql`char_length(${t.note}) <= ${sql.raw(String(NOTE_MAX_LENGTH))}`),
+    // One row per rule and date, which makes generation safe to repeat or run concurrently.
+    uniqueIndex('transactions_recurring_occurrence_uq')
+      .on(t.recurringRuleId, t.occurredOn)
+      .where(sql`${t.recurringRuleId} IS NOT NULL`),
     index('transactions_sync_idx').on(t.householdId, t.serverSeq),
     index('transactions_household_date_idx').on(t.householdId, t.occurredOn).where(sql`${t.deletedAt} IS NULL`),
     index('transactions_wallet_date_idx').on(t.walletId, t.occurredOn).where(sql`${t.deletedAt} IS NULL`),

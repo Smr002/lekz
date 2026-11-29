@@ -29,6 +29,27 @@
       "when": 1795970949412,
       "tag": "0003_invitations",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795971162369,
+      "tag": "0004_budgets",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795971355660,
+      "tag": "0005_recurring",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795971446369,
+      "tag": "0006_exchange_rates",
+      "breakpoints": true
     }
   ]
 }
