@@ -5,6 +5,7 @@ let inFlight: Promise<void> | null = null
 
 export function useSync() {
   const { currentId } = storeToRefs(useHouseholdStore())
+  const { load: reloadHouseholds } = useHouseholds()
   const state = useState('sync-state', () => ({ syncing: false, failed: false, rejected: 0 }))
 
   function syncNow(): Promise<void> {
@@ -17,9 +18,11 @@ export function useSync() {
           state.value.failed = false
           state.value.rejected += outcome.rejected
         })
-        .catch(() => {
-          // Offline or server trouble: local data stays, the next trigger retries.
-          state.value.failed = true
+        .catch((error: unknown) => {
+          // Removed from the household: refresh the list so it disappears. Anything else is
+          // offline or server trouble: local data stays and the next trigger retries.
+          if (apiErrorCode(error) === 'FORBIDDEN') void reloadHouseholds()
+          else state.value.failed = true
         })
         .finally(() => {
           inFlight = null

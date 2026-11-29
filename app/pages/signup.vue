@@ -4,6 +4,7 @@ import { ROUTES } from '#shared/constants/routes'
 definePageMeta({ layout: 'auth' })
 
 const { t } = useI18n()
+const route = useRoute()
 const { pending, formError, fieldErrors, submit } = useSignupForm()
 </script>
 
@@ -12,7 +13,7 @@ const { pending, formError, fieldErrors, submit } = useSignupForm()
     <AuthSignupForm :pending="pending" :form-error="formError" :field-errors="fieldErrors" @submit="submit" />
     <p class="text-center text-[15px]">
       {{ t('auth.signup.haveAccount') }}
-      <NuxtLink :to="ROUTES.login" class="font-semibold text-accent">{{ t('auth.login.title') }}</NuxtLink>
+      <NuxtLink :to="{ path: ROUTES.login, query: route.query }" class="font-semibold text-accent">{{ t('auth.login.title') }}</NuxtLink>
     </p>
   </IosPage>
 </template>

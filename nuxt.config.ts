@@ -30,6 +30,8 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'sq',
     strategy: 'no_prefix',
+    // Albanian is the default; the language the user picks is remembered by plugins/locale.client.ts.
+    detectBrowserLanguage: false,
     locales: [
       { code: 'sq', language: 'sq-AL', name: 'Shqip', file: 'sq.json' },
       { code: 'en', language: 'en-GB', name: 'English', file: 'en.json' },

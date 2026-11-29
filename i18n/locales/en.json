@@ -50,7 +50,8 @@
     "amount": "Enter an amount like 1500 or 1500.50.",
     "walletName": "Enter the wallet name.",
     "categoryName": "Enter the category name.",
-    "invalidField": "This value is not valid."
+    "invalidField": "This value is not valid.",
+    "householdName": "Enter the household name."
   },
   "errors": {
     "UNAUTHENTICATED": "You need to sign in.",
@@ -59,7 +60,8 @@
     "VALIDATION_FAILED": "The data is not valid.",
     "INTERNAL": "Something went wrong. Please try again.",
     "NETWORK": "Cannot reach the server. Check your connection.",
-    "CONFLICT": "This name already exists."
+    "CONFLICT": "This is not allowed or already exists.",
+    "RESYNC_REQUIRED": "The data needs to be synced again."
   },
   "nav": {
     "home": "Home",
@@ -128,5 +130,35 @@
     "pending": "Pending",
     "pendingCount": "{count} pending",
     "rejected": "{count} changes were rejected by the server. Tap to dismiss."
+  },
+  "members": {
+    "you": "you",
+    "role": "Role",
+    "leave": "Leave",
+    "remove": "Remove",
+    "invite": "Invite",
+    "createLink": "Create invite link",
+    "share": "Share link",
+    "copied": "Copied",
+    "linkHint": "The link works once and expires after 7 days.",
+    "pending": "Pending invitations",
+    "expires": "Expires {date}",
+    "revoke": "Revoke"
+  },
+  "join": {
+    "title": "Join",
+    "invalid": "This invitation is not valid or has expired.",
+    "asRole": "You will join as {role}",
+    "accept": "Accept invitation"
+  },
+  "settings": {
+    "language": "Language",
+    "locales": {
+      "sq": "Shqip",
+      "en": "English"
+    },
+    "households": "My households",
+    "newHousehold": "Name of the new household",
+    "createHousehold": "Create household"
   }
 }

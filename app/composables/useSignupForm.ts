@@ -6,6 +6,7 @@ export type SignupField = 'name' | 'email' | 'password'
 
 export function useSignupForm() {
   const { t } = useI18n()
+  const route = useRoute()
   const { signUp } = useAuth()
   const pending = ref(false)
   const formError = ref<string | null>(null)
@@ -26,7 +27,7 @@ export function useSignupForm() {
     pending.value = true
     const result = await signUp(parsed.data)
     pending.value = false
-    if (result.ok) await navigateTo(ROUTES.home)
+    if (result.ok) await navigateTo(safeRedirectPath(route.query.redirect, ROUTES.home))
     else formError.value = result.message
   }
 

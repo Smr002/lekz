@@ -5,6 +5,7 @@ export type LoginField = 'email' | 'password'
 
 export function useLoginForm() {
   const { t } = useI18n()
+  const route = useRoute()
   const { signIn } = useAuth()
   const pending = ref(false)
   const formError = ref<string | null>(null)
@@ -21,7 +22,7 @@ export function useLoginForm() {
     pending.value = true
     const result = await signIn(parsed.data)
     pending.value = false
-    if (result.ok) await navigateTo(ROUTES.home)
+    if (result.ok) await navigateTo(safeRedirectPath(route.query.redirect, ROUTES.home))
     else formError.value = result.message
   }
 

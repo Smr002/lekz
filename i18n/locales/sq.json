@@ -50,7 +50,8 @@
     "amount": "Shkruaj një shumë si 1500 ose 1500,50.",
     "walletName": "Shkruaj emrin e portofolit.",
     "categoryName": "Shkruaj emrin e kategorisë.",
-    "invalidField": "Vlera nuk është e vlefshme."
+    "invalidField": "Vlera nuk është e vlefshme.",
+    "householdName": "Shkruaj emrin e ekonomisë."
   },
   "errors": {
     "UNAUTHENTICATED": "Duhet të hysh në llogari.",
@@ -59,7 +60,8 @@
     "VALIDATION_FAILED": "Të dhënat nuk janë të sakta.",
     "INTERNAL": "Ndodhi një gabim. Provo përsëri.",
     "NETWORK": "Nuk ka lidhje me serverin. Kontrollo internetin.",
-    "CONFLICT": "Ky emër ekziston tashmë."
+    "CONFLICT": "Ky veprim nuk lejohet ose ekziston tashmë.",
+    "RESYNC_REQUIRED": "Të dhënat duhen sinkronizuar përsëri."
   },
   "nav": {
     "home": "Kreu",
@@ -128,5 +130,35 @@
     "pending": "Në pritje",
     "pendingCount": "{count} në pritje",
     "rejected": "{count} ndryshime u refuzuan nga serveri. Prek për ta mbyllur."
+  },
+  "members": {
+    "you": "ti",
+    "role": "Roli",
+    "leave": "Largohu",
+    "remove": "Hiq",
+    "invite": "Fto",
+    "createLink": "Krijo lidhje ftese",
+    "share": "Ndaj lidhjen",
+    "copied": "U kopjua",
+    "linkHint": "Lidhja përdoret një herë dhe skadon pas 7 ditësh.",
+    "pending": "Ftesa në pritje",
+    "expires": "Skadon më {date}",
+    "revoke": "Anulo"
+  },
+  "join": {
+    "title": "Bashkohu",
+    "invalid": "Kjo ftesë nuk është e vlefshme ose ka skaduar.",
+    "asRole": "Do të bashkohesh si {role}",
+    "accept": "Pranoj ftesën"
+  },
+  "settings": {
+    "language": "Gjuha",
+    "locales": {
+      "sq": "Shqip",
+      "en": "English"
+    },
+    "households": "Ekonomitë e mia",
+    "newHousehold": "Emri i ekonomisë së re",
+    "createHousehold": "Krijo ekonomi"
   }
 }
