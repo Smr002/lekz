@@ -4,7 +4,11 @@
     "tagline": "Menaxhimi i parave për ty dhe familjen"
   },
   "common": {
-    "loading": "Duke u ngarkuar…"
+    "loading": "Duke u ngarkuar…",
+    "save": "Ruaj",
+    "rename": "Riemërto",
+    "delete": "Fshi",
+    "confirm": "Konfirmo"
   },
   "roles": {
     "admin": "Administrator",
@@ -39,7 +43,10 @@
   "validation": {
     "name": "Shkruaj emrin.",
     "email": "Shkruaj një email të vlefshëm.",
-    "password": "Fjalëkalimi duhet të ketë të paktën {min} karaktere."
+    "password": "Fjalëkalimi duhet të ketë të paktën {min} karaktere.",
+    "amount": "Shkruaj një shumë si 1500 ose 1500,50.",
+    "walletName": "Shkruaj emrin e portofolit.",
+    "categoryName": "Shkruaj emrin e kategorisë."
   },
   "errors": {
     "UNAUTHENTICATED": "Duhet të hysh në llogari.",
@@ -47,6 +54,39 @@
     "NOT_FOUND": "Nuk u gjet.",
     "VALIDATION_FAILED": "Të dhënat nuk janë të sakta.",
     "INTERNAL": "Ndodhi një gabim. Provo përsëri.",
-    "NETWORK": "Nuk ka lidhje me serverin. Kontrollo internetin."
+    "NETWORK": "Nuk ka lidhje me serverin. Kontrollo internetin.",
+    "CONFLICT": "Ky emër ekziston tashmë."
+  },
+  "nav": {
+    "home": "Kreu",
+    "wallets": "Portofolat",
+    "categories": "Kategoritë"
+  },
+  "wallets": {
+    "title": "Portofolat",
+    "add": "Shto portofol",
+    "archived": "Të arkivuara",
+    "archive": "Arkivo",
+    "unarchive": "Rikthe",
+    "shared": "I përbashkët",
+    "private": "Privat",
+    "fields": {
+      "name": "Emri",
+      "currency": "Monedha",
+      "openingBalance": "Gjendja fillestare",
+      "shared": "Portofol i përbashkët"
+    }
+  },
+  "categories": {
+    "title": "Kategoritë",
+    "add": "Shto kategori",
+    "kinds": {
+      "expense": "Shpenzime",
+      "income": "Të ardhura"
+    },
+    "fields": {
+      "name": "Emri",
+      "kind": "Lloji"
+    }
   }
 }

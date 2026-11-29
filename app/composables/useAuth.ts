@@ -63,7 +63,7 @@ export function useAuth() {
     } finally {
       // Sign out locally even when the server cannot be reached.
       setUser(null)
-      useHouseholdStore().reset()
+      resetUserStores()
     }
   }
 

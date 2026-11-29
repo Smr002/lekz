@@ -4,7 +4,11 @@
     "tagline": "Money management for you and your family"
   },
   "common": {
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "save": "Save",
+    "rename": "Rename",
+    "delete": "Delete",
+    "confirm": "Confirm"
   },
   "roles": {
     "admin": "Admin",
@@ -39,7 +43,10 @@
   "validation": {
     "name": "Enter your name.",
     "email": "Enter a valid email.",
-    "password": "The password must have at least {min} characters."
+    "password": "The password must have at least {min} characters.",
+    "amount": "Enter an amount like 1500 or 1500.50.",
+    "walletName": "Enter the wallet name.",
+    "categoryName": "Enter the category name."
   },
   "errors": {
     "UNAUTHENTICATED": "You need to sign in.",
@@ -47,6 +54,39 @@
     "NOT_FOUND": "Not found.",
     "VALIDATION_FAILED": "The data is not valid.",
     "INTERNAL": "Something went wrong. Please try again.",
-    "NETWORK": "Cannot reach the server. Check your connection."
+    "NETWORK": "Cannot reach the server. Check your connection.",
+    "CONFLICT": "This name already exists."
+  },
+  "nav": {
+    "home": "Home",
+    "wallets": "Wallets",
+    "categories": "Categories"
+  },
+  "wallets": {
+    "title": "Wallets",
+    "add": "Add wallet",
+    "archived": "Archived",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "shared": "Shared",
+    "private": "Private",
+    "fields": {
+      "name": "Name",
+      "currency": "Currency",
+      "openingBalance": "Opening balance",
+      "shared": "Shared wallet"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "add": "Add category",
+    "kinds": {
+      "expense": "Expenses",
+      "income": "Income"
+    },
+    "fields": {
+      "name": "Name",
+      "kind": "Type"
+    }
   }
 }

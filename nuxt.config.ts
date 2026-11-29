@@ -7,6 +7,9 @@ export default defineNuxtConfig({
 
   modules: ['@pinia/nuxt', '@nuxtjs/i18n', '@vite-pwa/nuxt', '@nuxt/eslint'],
 
+  // Components keep their file names regardless of the folder they live in.
+  components: [{ path: '~/components', pathPrefix: false }],
+
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
 

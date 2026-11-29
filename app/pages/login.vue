@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ROUTES } from '#shared/constants/routes'
 
+definePageMeta({ layout: 'auth' })
+
 const { t } = useI18n()
 const { pending, formError, fieldErrors, submit } = useLoginForm()
 </script>
