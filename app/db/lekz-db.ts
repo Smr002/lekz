@@ -1,6 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { BudgetDto } from '#shared/types/budget'
 import type { CategoryDto } from '#shared/types/category'
 import type { HouseholdSummary } from '#shared/types/household'
+import type { RateDto } from '#shared/types/rate'
 import type { Synced } from '#shared/types/sync'
 import type { TransactionDto } from '#shared/types/transaction'
 import type { WalletDto } from '#shared/types/wallet'
@@ -14,6 +16,8 @@ export interface LocalTransaction extends TransactionDto {
 }
 export type LocalWallet = Synced<WalletDto> & { householdId: string }
 export type LocalCategory = Synced<CategoryDto> & { householdId: string }
+export type LocalBudget = Synced<BudgetDto> & { householdId: string }
+export type LocalRate = Synced<RateDto> & { householdId: string }
 export type LocalHousehold = HouseholdSummary
 export interface SyncCursor {
   householdId: string
@@ -33,6 +37,8 @@ export class LekzDb extends Dexie {
   transactions!: EntityTable<LocalTransaction, 'id'>
   wallets!: EntityTable<LocalWallet, 'id'>
   categories!: EntityTable<LocalCategory, 'id'>
+  budgets!: EntityTable<LocalBudget, 'id'>
+  rates!: EntityTable<LocalRate, 'id'>
   households!: EntityTable<LocalHousehold, 'id'>
   cursors!: EntityTable<SyncCursor, 'householdId'>
   memory!: EntityTable<MemoryEntry>
@@ -49,6 +55,8 @@ export class LekzDb extends Dexie {
       memory: '[householdId+word]',
       settings: 'key',
     })
+    this.version(2).stores({ budgets: 'id, householdId' })
+    this.version(3).stores({ rates: 'id, householdId' })
   }
 }
 

@@ -1,4 +1,4 @@
-import { currentDb, type LocalCategory, type LocalHousehold, type LocalWallet, type MemoryEntry } from '../lekz-db'
+import { currentDb, type LocalBudget, type LocalCategory, type LocalHousehold, type LocalRate, type LocalWallet, type MemoryEntry } from '../lekz-db'
 
 export const walletRepository = {
   listByHousehold(householdId: string): Promise<LocalWallet[]> {
@@ -21,6 +21,30 @@ export const categoryRepository = {
   },
   async clear(householdId: string): Promise<void> {
     await currentDb().categories.where('householdId').equals(householdId).delete()
+  },
+}
+
+export const budgetRepository = {
+  listByHousehold(householdId: string): Promise<LocalBudget[]> {
+    return currentDb().budgets.where('householdId').equals(householdId).toArray()
+  },
+  putMany(rows: LocalBudget[]): Promise<string> {
+    return currentDb().budgets.bulkPut(rows)
+  },
+  async clear(householdId: string): Promise<void> {
+    await currentDb().budgets.where('householdId').equals(householdId).delete()
+  },
+}
+
+export const rateRepository = {
+  listByHousehold(householdId: string): Promise<LocalRate[]> {
+    return currentDb().rates.where('householdId').equals(householdId).toArray()
+  },
+  putMany(rows: LocalRate[]): Promise<string> {
+    return currentDb().rates.bulkPut(rows)
+  },
+  async clear(householdId: string): Promise<void> {
+    await currentDb().rates.where('householdId').equals(householdId).delete()
   },
 }
 

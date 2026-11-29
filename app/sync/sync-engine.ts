@@ -4,7 +4,7 @@ import type { PullResponse, PushResponse, PushResult, Synced } from '#shared/typ
 import type { TransactionDto } from '#shared/types/transaction'
 import type { LocalTransaction } from '../db/lekz-db'
 import { transactionRepository } from '../db/repositories/transactions.repository'
-import { categoryRepository, cursorRepository, walletRepository } from '../db/repositories/reference.repository'
+import { budgetRepository, categoryRepository, cursorRepository, rateRepository, walletRepository } from '../db/repositories/reference.repository'
 import { apiErrorCode } from '../utils/api-error'
 
 export interface SyncOutcome {
@@ -59,6 +59,8 @@ async function applyPull(householdId: string, response: PullResponse): Promise<v
   await transactionRepository.putMany(incoming.map((row) => toLocalTransaction(householdId, row)))
   await walletRepository.putMany(response.wallets.map((row) => ({ ...row, householdId })))
   await categoryRepository.putMany(response.categories.map((row) => ({ ...row, householdId })))
+  await budgetRepository.putMany(response.budgets.map((row) => ({ ...row, householdId })))
+  await rateRepository.putMany(response.rates.map((row) => ({ ...row, householdId })))
 }
 
 async function pullAll(householdId: string): Promise<void> {
@@ -77,6 +79,8 @@ async function resetForResync(householdId: string): Promise<void> {
   await transactionRepository.clearSynced(householdId)
   await walletRepository.clear(householdId)
   await categoryRepository.clear(householdId)
+  await budgetRepository.clear(householdId)
+  await rateRepository.clear(householdId)
   await cursorRepository.set(householdId, 0)
 }
 

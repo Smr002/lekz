@@ -17,6 +17,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      link: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
@@ -46,6 +47,12 @@ export default defineNuxtConfig({
       lang: 'sq',
       display: 'standalone',
       start_url: '/',
+      background_color: '#f2f2f7',
+      theme_color: '#f2f2f7',
+      icons: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
     },
     generateSW: { navigateFallback: '/' },
   },

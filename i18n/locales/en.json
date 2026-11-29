@@ -51,7 +51,8 @@
     "walletName": "Enter the wallet name.",
     "categoryName": "Enter the category name.",
     "invalidField": "This value is not valid.",
-    "householdName": "Enter the household name."
+    "householdName": "Enter the household name.",
+    "rate": "Enter a rate like 98.5 and a valid date."
   },
   "errors": {
     "UNAUTHENTICATED": "You need to sign in.",
@@ -73,7 +74,8 @@
     "budgets": "Budgets",
     "recurring": "Recurring",
     "members": "Members",
-    "settings": "Settings"
+    "settings": "Settings",
+    "rates": "Exchange rates"
   },
   "wallets": {
     "title": "Wallets",
@@ -159,6 +161,49 @@
     },
     "households": "My households",
     "newHousehold": "Name of the new household",
-    "createHousehold": "Create household"
+    "createHousehold": "Create household",
+    "baseCurrency": "Base currency for totals"
+  },
+  "reports": {
+    "byCategory": "By category",
+    "trend": "Last six months",
+    "income": "Income",
+    "expense": "Expenses",
+    "allBudgets": "All budgets",
+    "convertedIn": "Total in {currency}",
+    "missingRates": "{count} transactions were not converted: no rate known."
+  },
+  "budgets": {
+    "add": "Add",
+    "edit": "Budget",
+    "empty": "No budgets yet.",
+    "noneThisMonth": "No active budget this month.",
+    "monthlyAmount": "Monthly amount (0 = no budget)",
+    "appliesFrom": "Applies from {month} onwards.",
+    "left": "{amount} left",
+    "over": "Over by {amount}",
+    "privacyNote": "Budgets count shared, non-private spending only, so everyone sees the same figure."
+  },
+  "recurring": {
+    "empty": "No recurring transactions.",
+    "add": "Add recurring",
+    "frequency": "Repeats",
+    "frequencies": {
+      "weekly": "Every week",
+      "monthly": "Every month",
+      "yearly": "Every year"
+    },
+    "startsOn": "Starts on",
+    "endsOn": "Ends on (optional)",
+    "next": "Next: {date}",
+    "finished": "Finished"
+  },
+  "rates": {
+    "title": "Exchange rates",
+    "explain": "Enter how many Lek 1 unit of the currency is worth. Converted totals use the rate in force on each transaction's date.",
+    "empty": "No rates added yet.",
+    "add": "Add rate",
+    "save": "Save rate",
+    "inAll": "1 {currency} = ? ALL"
   }
 }

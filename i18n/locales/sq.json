@@ -51,7 +51,8 @@
     "walletName": "Shkruaj emrin e portofolit.",
     "categoryName": "Shkruaj emrin e kategorisë.",
     "invalidField": "Vlera nuk është e vlefshme.",
-    "householdName": "Shkruaj emrin e ekonomisë."
+    "householdName": "Shkruaj emrin e ekonomisë.",
+    "rate": "Shkruaj një kurs si 98.5 dhe një datë të vlefshme."
   },
   "errors": {
     "UNAUTHENTICATED": "Duhet të hysh në llogari.",
@@ -73,7 +74,8 @@
     "budgets": "Buxhetet",
     "recurring": "Të përsëritura",
     "members": "Anëtarët",
-    "settings": "Cilësimet"
+    "settings": "Cilësimet",
+    "rates": "Kurset e këmbimit"
   },
   "wallets": {
     "title": "Portofolat",
@@ -159,6 +161,49 @@
     },
     "households": "Ekonomitë e mia",
     "newHousehold": "Emri i ekonomisë së re",
-    "createHousehold": "Krijo ekonomi"
+    "createHousehold": "Krijo ekonomi",
+    "baseCurrency": "Monedha bazë për totalet"
+  },
+  "reports": {
+    "byCategory": "Sipas kategorisë",
+    "trend": "Gjashtë muajt e fundit",
+    "income": "Të ardhura",
+    "expense": "Shpenzime",
+    "allBudgets": "Të gjitha buxhetet",
+    "convertedIn": "Gjithsej në {currency}",
+    "missingRates": "{count} transaksione nuk u konvertuan: mungon kursi."
+  },
+  "budgets": {
+    "add": "Shto",
+    "edit": "Buxheti",
+    "empty": "Nuk ke vendosur buxhet ende.",
+    "noneThisMonth": "Asnjë buxhet aktiv këtë muaj.",
+    "monthlyAmount": "Shuma mujore (0 = pa buxhet)",
+    "appliesFrom": "Vlen nga {month} e në vazhdim.",
+    "left": "Mbeten {amount}",
+    "over": "Tejkaluar me {amount}",
+    "privacyNote": "Buxhetet numërojnë vetëm shpenzimet e përbashkëta që nuk janë private, që të gjithë të shohin të njëjtën shifër."
+  },
+  "recurring": {
+    "empty": "Asnjë transaksion i përsëritur.",
+    "add": "Shto të përsëritur",
+    "frequency": "Përsëritja",
+    "frequencies": {
+      "weekly": "Çdo javë",
+      "monthly": "Çdo muaj",
+      "yearly": "Çdo vit"
+    },
+    "startsOn": "Fillon më",
+    "endsOn": "Mbaron më (opsionale)",
+    "next": "Tjetra: {date}",
+    "finished": "Përfunduar"
+  },
+  "rates": {
+    "title": "Kurset e këmbimit",
+    "explain": "Shkruaj sa Lekë vlen 1 njësi e monedhës. Totali i konvertuar përdor kursin e ditës së çdo transaksioni.",
+    "empty": "Nuk ka kurse të shtuara.",
+    "add": "Shto kurs",
+    "save": "Ruaj kursin",
+    "inAll": "1 {currency} = ? ALL"
   }
 }

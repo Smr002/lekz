@@ -10,6 +10,7 @@ const links = [
   { to: ROUTES.categories, labelKey: 'nav.categories' },
   { to: ROUTES.budgets, labelKey: 'nav.budgets' },
   { to: ROUTES.recurring, labelKey: 'nav.recurring' },
+  { to: ROUTES.rates, labelKey: 'nav.rates' },
   { to: ROUTES.members, labelKey: 'nav.members' },
   { to: ROUTES.settings, labelKey: 'nav.settings' },
 ] as const
