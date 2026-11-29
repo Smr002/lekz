@@ -1,7 +1,7 @@
-# Database and sync design (approved in Phase 1)
+# Database and sync design
 
-This is the reference for Phase 3. Tables are added feature by feature.
-Items marked **later** are designed but not built yet.
+Designed in Phase 1 and implemented in Phase 3. Where the build differs from the original design, the
+text below describes what was built (see "Deviations" at the end).
 
 ## Conventions
 
@@ -27,8 +27,9 @@ Items marked **later** are designed but not built yet.
 | `categories` | `kind` (expense/income). Partial unique `(household_id, kind, lower(name)) WHERE deleted_at IS NULL`. Unique `(id, household_id)`. |
 | `transactions` | `household_id` denormalized with composite FKs `(wallet_id, household_id)` and `(category_id, household_id)`. `type`, `amount_minor > 0`, `note` (max `NOTE_MAX_LENGTH`), `occurred_on`, `is_private`, `created_by`, `updated_by`. `category_id` nullable. A shared transaction cannot become private (delete and re-create instead). |
 | `budgets` | Per category and currency, effective from `valid_from` (first of month) until a later row. `amount_minor = 0` means no budget from that month on. |
-| `recurring_rules` | **later.** Weekly/monthly/yearly. Server generates transactions idempotently via unique `(recurring_rule_id, occurred_on)`. |
-| `exchange_rates` | **later.** Global. `(rate_date, currency)`, `rate_to_pivot` against ALL. Cross rates derived. One rounding step: `round(amount × rate_from ÷ rate_to)`, in BigInt. |
+| `household_invitations` | See above; single use, 7 days, role chosen by the admin. |
+| `recurring_rules` | Weekly/monthly/yearly. Edited online only (no `server_seq`). `next_run_on` is null once finished. The server generates transactions; unique `(recurring_rule_id, occurred_on)` makes generation idempotent. |
+| `exchange_rates` | Per household, entered by admins, synced like budgets. `(household_id, currency, rate_date)` unique, `rate_micro` = ALL per unit × 1,000,000 (integers, no floats). Cross rates go through ALL; one rounding step. |
 
 ## Authorization (enforced in services; no RLS in the MVP)
 
@@ -62,7 +63,9 @@ Budgets count only non-private transactions in shared wallets, so every member s
   user may see. The cursor is one integer per household. If `cursor < purged_through_seq`, return 410 and the client resyncs fully.
 - **Conflicts**: row-level last-write-wins by server arrival order, never client clocks. A tombstone wins over an edit.
   Rejected changes return the server row. Upgrade path: send `base_seq` and reject edits to rows changed since.
-- **Tombstones** are purged after `TOMBSTONE_RETENTION_DAYS`.
+- **Tombstones** older than `TOMBSTONE_RETENTION_DAYS` are purged by `GET /api/cron/purge` (transactions, budgets and rates;
+  wallets and categories are never hard-deleted because other rows reference them). The job raises `purged_through_seq`,
+  and a client with an older cursor gets 410 and resyncs.
 - Reports aggregate in SQL by `(currency, occurred_on)`; conversion happens in TypeScript.
 
 ## Indexes
@@ -72,3 +75,15 @@ Budgets count only non-private transactions in shared wallets, so every member s
 - Monthly report (partial, `deleted_at IS NULL`): transactions `(household_id, occurred_on)`,
   `(wallet_id, occurred_on)`, `(household_id, category_id, occurred_on)`.
 - Invitations: unique `token_hash`.
+
+## Deviations from the original design
+
+- **No `hidden_at_seq`.** A shared transaction cannot become private, so nothing needs a visibility tombstone.
+- **Better-auth tables use `defaultRandom()` ids**, because with `generateId: "uuid"` better-auth leaves id generation to the database.
+- **Exchange rates are per household and manual.** No official Bank of Albania machine-readable feed was found, so there is
+  no automatic fetch. A fetcher can be added behind `setRate` later.
+- **Household creation at signup runs after the signup transaction** (better-auth runs `create.after` hooks after commit).
+  `GET /api/households` creates a missing household, guarded by an advisory lock.
+- **Wallet and category writes are online-only**; only transactions are written offline. Everything is read from Dexie.
+- **Pull** returns transactions, wallets, categories, budgets and rates. Recurring generation also catches up on pull.
+- **Scheduled jobs**: `GET /api/cron/recurring` with `Authorization: Bearer $CRON_SECRET` (disabled when the secret is unset).

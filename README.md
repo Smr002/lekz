@@ -11,6 +11,18 @@ pnpm install
 pnpm dev
 ```
 
+## Features
+
+Auth (email and password), households with roles, invitations by link, wallets (shared and private), categories,
+free-text entry ("kafe 300"), offline-first transactions with sync, monthly reports, budgets, recurring transactions,
+manual exchange rates with converted totals. Albanian first, English second. iPhone-style PWA.
+
+## Scheduled jobs
+
+Recurring transactions are also created when a member syncs. To create them for everyone on a schedule, set `CRON_SECRET`
+(32+ characters) and call `GET /api/cron/recurring` with `Authorization: Bearer <CRON_SECRET>` once a day, for example
+from Vercel Cron or a system cron on a VPS. Also call `GET /api/cron/purge` (same header) weekly to remove old deletion records.
+
 ## Scripts
 
 | Command | What it does |
@@ -18,6 +30,7 @@ pnpm dev
 | `pnpm dev` / `pnpm build` | Run / build the app |
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | Checks run in CI |
 | `pnpm db:generate` / `pnpm db:migrate` | Create / apply migrations (never run at request time) |
+| `python3 scripts/generate-icons.py` | Regenerate the placeholder app icons in `public/` |
 
 ## Layout
 
