@@ -1,5 +1,6 @@
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { useDb, type DbExecutor } from '../db/client'
+import { appError } from '../utils/errors'
 import { households } from '../db/schema'
 
 export interface NewHousehold {
@@ -15,4 +16,19 @@ export async function insertHousehold(values: NewHousehold, executor: DbExecutor
 export async function findHouseholdById(householdId: string, executor: DbExecutor = useDb()) {
   const [household] = await executor.select().from(households).where(eq(households.id, householdId))
   return household
+}
+
+/**
+ * Reserves `count` consecutive sync sequence numbers and returns the first one.
+ * The row lock is held until the surrounding transaction ends, so sequence order equals
+ * commit order. Always call it inside a transaction, before writing the synced rows.
+ */
+export async function reserveSeq(householdId: string, count: number, executor: DbExecutor): Promise<number> {
+  const [row] = await executor
+    .update(households)
+    .set({ changeSeq: sql`${households.changeSeq} + ${count}` })
+    .where(eq(households.id, householdId))
+    .returning({ changeSeq: households.changeSeq })
+  if (!row) throw appError('NOT_FOUND')
+  return row.changeSeq - count + 1
 }

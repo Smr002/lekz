@@ -4,6 +4,7 @@ import { useDb } from '../db/client'
 import { insertMember, listActiveHouseholds, lockUser } from '../repositories/household-members.repository'
 import { findHouseholdById, insertHousehold } from '../repositories/households.repository'
 import { appError } from '../utils/errors'
+import { seedHouseholdDefaults } from './household-seed.service'
 import { requireMembership } from './membership.service'
 
 export interface HouseholdOwner {
@@ -19,6 +20,7 @@ export async function ensureDefaultHousehold(owner: HouseholdOwner): Promise<voi
     const householdId = newId()
     await insertHousehold({ id: householdId, name: owner.name, createdBy: owner.id }, tx)
     await insertMember({ householdId, userId: owner.id, role: 'admin' }, tx)
+    await seedHouseholdDefaults(householdId, tx)
   })
 }
 
