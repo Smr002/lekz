@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { HouseholdRole } from '#shared/constants/roles'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { shortDate } = useFormat()
 const membersState = useMembers()
 const { members, invitations, canManage, errorMessage, pending } = membersState
 const isInviting = ref(false)
 const link = ref<string | null>(null)
 
-onMounted(membersState.load)
+// The household may still be loading when the page opens, so load again once it is known.
+watch(() => membersState.householdId.value, () => membersState.load(), { immediate: true })
 
 async function createInvite(role: HouseholdRole): Promise<void> {
   const created = await membersState.invite(role)
@@ -19,7 +21,6 @@ function closeInvite(): void {
   link.value = null
 }
 
-const expiry = (iso: string) => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short' }).format(new Date(iso))
 </script>
 
 <template>
@@ -41,7 +42,7 @@ const expiry = (iso: string) => new Intl.DateTimeFormat(locale.value, { day: 'nu
       />
     </IosGroup>
     <IosGroup v-if="canManage && invitations.length > 0" :title="t('members.pending')">
-      <IosRow v-for="invitation in invitations" :key="invitation.id" :title="t(`roles.${invitation.role}`)" :subtitle="t('members.expires', { date: expiry(invitation.expiresAt) })">
+      <IosRow v-for="invitation in invitations" :key="invitation.id" :title="t(`roles.${invitation.role}`)" :subtitle="t('members.expires', { date: shortDate(invitation.expiresAt) })">
         <template #trailing>
           <button type="button" class="action-link text-danger" @click="membersState.revoke(invitation.id)">{{ t('members.revoke') }}</button>
         </template>
