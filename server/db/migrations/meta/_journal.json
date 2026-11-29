@@ -50,6 +50,13 @@
       "when": 1795971446369,
       "tag": "0006_exchange_rates",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795973468042,
+      "tag": "0007_monthly_income",
+      "breakpoints": true
     }
   ]
 }

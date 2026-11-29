@@ -1,9 +1,11 @@
 // Imports from shared/ are relative because drizzle-kit does not resolve the #shared alias.
 // Tables required by better-auth, with our conventions: plural names and uuid ids.
 // With generateId "uuid", better-auth leaves id generation to the database, hence defaultRandom().
-import { boolean, index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import { bigint, boolean, check, index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import type { Currency } from '../../../shared/constants/currencies'
 import { DEFAULT_LOCALE, type Locale } from '../../../shared/constants/locales'
-import { createdAt, localeCheck, updatedAt } from './_helpers'
+import { createdAt, currencyCheck, localeCheck, updatedAt } from './_helpers'
 
 export const users = pgTable(
   'users',
@@ -14,10 +16,18 @@ export const users = pgTable(
     emailVerified: boolean().notNull().default(false),
     image: text(),
     locale: text().$type<Locale>().notNull().default(DEFAULT_LOCALE),
+    /** Optional, private to the person; amount and currency are set together or not at all. */
+    monthlyIncomeMinor: bigint({ mode: 'number' }),
+    monthlyIncomeCurrency: text().$type<Currency>(),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
-  (t) => [localeCheck('users_locale_valid', t.locale)],
+  (t) => [
+    localeCheck('users_locale_valid', t.locale),
+    currencyCheck('users_income_currency_valid', t.monthlyIncomeCurrency),
+    check('users_income_non_negative', sql`${t.monthlyIncomeMinor} >= 0`),
+    check('users_income_pair', sql`(${t.monthlyIncomeMinor} IS NULL) = (${t.monthlyIncomeCurrency} IS NULL)`),
+  ],
 )
 
 export const sessions = pgTable(
