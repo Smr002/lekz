@@ -1,4 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
+import { ROUTES } from "./shared/constants/routes";
+import sq from "./i18n/locales/sq.json";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-29",
@@ -16,12 +18,15 @@ export default defineNuxtConfig({
   typescript: { strict: true },
 
   // A SPA build emits no HTML by default. The service worker needs the app shell precached to open offline.
-  nitro: { prerender: { routes: ['/'], crawlLinks: false } },
+  nitro: { prerender: { routes: [ROUTES.landing, ROUTES.home], crawlLinks: false } },
 
   app: {
     head: {
+      htmlAttrs: { lang: "sq" },
+      title: sq.landing.meta.title,
       link: [{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
       meta: [
+        { name: "description", content: sq.landing.meta.description },
         {
           name: "viewport",
           content: "width=device-width, initial-scale=1, viewport-fit=cover",
@@ -60,7 +65,8 @@ export default defineNuxtConfig({
       short_name: "Lekz",
       lang: "sq",
       display: "standalone",
-      start_url: "/",
+      id: ROUTES.landing,
+      start_url: ROUTES.home,
       background_color: "#edf3f0",
       theme_color: "#edf3f0",
       icons: [
@@ -74,7 +80,7 @@ export default defineNuxtConfig({
       ],
     },
     generateSW: {
-      navigateFallback: "/",
+      navigateFallback: ROUTES.home,
       navigateFallbackDenylist: [/^\/api\//],
       globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
     },

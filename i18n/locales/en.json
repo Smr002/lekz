@@ -1,4 +1,57 @@
 {
+  "landing": {
+    "meta": {
+      "title": "Lekz — Your money. In one place.",
+      "description": "Track spending, manage money with your family, and see where it goes. Log transactions in Lekz even when you’re offline."
+    },
+    "nav": {
+      "quickEntry": "Quick entry",
+      "households": "Family"
+    },
+    "openApp": "Open Lekz",
+    "hero": {
+      "title": "Your money.",
+      "accent": "In one place.",
+      "body": "Track spending, plan your budget, and manage money together with your family.",
+      "tryDemo": "Try quick entry"
+    },
+    "preview": {
+      "familyWallet": "Family wallet",
+      "personalWallet": "My wallet",
+      "household": "Kola family",
+      "entry": "e.g. coffee 300",
+      "month": "July 2026",
+      "coffee": "Coffee",
+      "groceries": "Groceries",
+      "caption": "Lekz app preview showing a monthly balance and recent spending with sample data."
+    },
+    "entry": {
+      "title": "An expense in two words.",
+      "body": "Type “kafe 300” and Lekz prepares a coffee expense. Check the amount and choose a wallet before you save it.",
+      "offline": "Even without a connection, Lekz saves the transaction on your device. Your changes sync when you’re back online."
+    },
+    "demo": {
+      "label": "Try a sample transaction",
+      "hint": "Add an amount, such as 300.",
+      "sample": "Preview only. Entries reset when you leave."
+    },
+    "households": {
+      "title": "Share with family. Keep space for yourself.",
+      "body": "Invite family members by link and set what each person can see or change.",
+      "sharedTitle": "Shared wallets",
+      "sharedBody": "Keep groceries, bills, and other household spending together.",
+      "privateTitle": "Private wallets and transactions",
+      "privateBody": "Keep personal spending in your own wallet or mark a transaction in a shared wallet as private."
+    },
+    "overview": {
+      "title": "See where your money goes.",
+      "body": "Compare income and spending, set monthly category budgets, and schedule recurring payments.",
+      "currencies": "Use Albanian lek, euros, and US dollars (ALL, EUR, USD). Add exchange rates to see totals in your base currency."
+    },
+    "closing": {
+      "title": "Start with your next expense."
+    }
+  },
   "app": {
     "name": "Lekz",
     "tagline": "Money management for you and your family"

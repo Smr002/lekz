@@ -1,12 +1,11 @@
-import type { Locale } from '#shared/constants/locales'
-import { STORAGE_KEYS } from '#shared/constants/storage-keys'
 import { createHouseholdSchema } from '#shared/schemas/member'
 import { can } from '#shared/authorization/can'
 import type { Currency } from '#shared/constants/currencies'
 import type { HouseholdSummary } from '#shared/types/household'
 
 export function useHouseholdSettings() {
-  const { t, locale, setLocale } = useI18n()
+  const { t } = useI18n()
+  const { locale, chooseLocale } = usePreferredLocale()
   const store = useHouseholdStore()
   const { households, currentId } = storeToRefs(store)
   const { load } = useHouseholds()
@@ -19,11 +18,6 @@ export function useHouseholdSettings() {
   async function chooseBaseCurrency(baseCurrency: Currency): Promise<void> {
     const result = await run(() => $fetch(`/api/households/${currentId.value}`, { method: 'PATCH', body: { baseCurrency } }))
     if (result.ok) await load()
-  }
-
-  async function chooseLocale(code: Locale): Promise<void> {
-    await setLocale(code)
-    localStorage.setItem(STORAGE_KEYS.locale, code)
   }
 
   async function createHousehold(name: string): Promise<boolean> {

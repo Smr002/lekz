@@ -1,5 +1,6 @@
 export const ROUTES = {
-  home: '/',
+  landing: '/',
+  home: '/dashboard',
   transactions: '/transactions',
   reports: '/reports',
   more: '/more',
@@ -15,4 +16,4 @@ export const ROUTES = {
   signup: '/signup',
 } as const
 
-export const PUBLIC_ROUTES: readonly string[] = [ROUTES.login, ROUTES.signup]
+export const AUTH_ROUTES: readonly string[] = [ROUTES.login, ROUTES.signup]

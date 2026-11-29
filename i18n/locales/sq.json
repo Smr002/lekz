@@ -1,4 +1,57 @@
 {
+  "landing": {
+    "meta": {
+      "title": "Lekz — Paratë e tua. Në një vend.",
+      "description": "Mbaj shënim shpenzimet, menaxho paratë e familjes dhe shiko ku shkojnë lekët. Me Lekz, regjistro transaksione edhe pa internet."
+    },
+    "nav": {
+      "quickEntry": "Shtimi i shpejtë",
+      "households": "Familja"
+    },
+    "openApp": "Hap Lekz",
+    "hero": {
+      "title": "Paratë e tua.",
+      "accent": "Në një vend.",
+      "body": "Mbaj shënim shpenzimet, planifiko buxhetin dhe menaxho paratë bashkë me familjen.",
+      "tryDemo": "Provo shtimin e shpejtë"
+    },
+    "preview": {
+      "familyWallet": "Portofoli i familjes",
+      "personalWallet": "Portofoli im",
+      "household": "Familja Kola",
+      "entry": "p.sh. kafe 300",
+      "month": "Korrik 2026",
+      "coffee": "Kafe",
+      "groceries": "Ushqime",
+      "caption": "Pamje e aplikacionit Lekz me të dhëna shembull, përfshirë bilancin mujor dhe shpenzimet e fundit."
+    },
+    "entry": {
+      "title": "Një shpenzim. Dy fjalë.",
+      "body": "Shkruaj “kafe 300” dhe Lekz e përgatit si shpenzim. Shiko shumën dhe zgjidh portofolin para se ta ruash.",
+      "offline": "Edhe pa internet, Lekz e ruan transaksionin në pajisjen tënde. Kur lidhja kthehet, ndryshimet sinkronizohen."
+    },
+    "demo": {
+      "label": "Provoje me një transaksion",
+      "hint": "Shto një shumë, për shembull 300.",
+      "sample": "Vetëm për provë. Teksti pastrohet kur largohesh."
+    },
+    "households": {
+      "title": "Bashkë për familjen. Hapësirë për ty.",
+      "body": "Fto familjarët me një lidhje dhe cakto çfarë mund të shohë ose të ndryshojë secili.",
+      "sharedTitle": "Portofola të përbashkët",
+      "sharedBody": "Mbani në një vend blerjet e shtëpisë, faturat dhe shpenzimet e përbashkëta.",
+      "privateTitle": "Portofola dhe transaksione private",
+      "privateBody": "Mbaji shpenzimet personale në portofolin tënd ose shëno një transaksion si privat në një portofol të përbashkët."
+    },
+    "overview": {
+      "title": "Shiko ku shkojnë paratë.",
+      "body": "Krahaso të ardhurat me shpenzimet, cakto buxhete mujore sipas kategorisë dhe planifiko pagesat që përsëriten.",
+      "currencies": "Përdor lekë, euro dhe dollarë amerikanë (ALL, EUR, USD). Shto kurset e këmbimit për të parë totalet në monedhën bazë."
+    },
+    "closing": {
+      "title": "Fillo me shpenzimin e radhës."
+    }
+  },
   "app": {
     "name": "Lekz",
     "tagline": "Menaxhimi i parave për ty dhe familjen"
