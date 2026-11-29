@@ -12,6 +12,9 @@ function createDb() {
 }
 
 export type Db = ReturnType<typeof createDb>
+export type DbTransaction = Parameters<Parameters<Db['transaction']>[0]>[0]
+/** Repositories accept either, so a service can group several calls in one transaction. */
+export type DbExecutor = Db | DbTransaction
 
 let cachedDb: Db | undefined
 
