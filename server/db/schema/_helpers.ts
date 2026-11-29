@@ -1,11 +1,19 @@
 import { sql } from 'drizzle-orm'
-import { check, timestamp, type AnyPgColumn } from 'drizzle-orm/pg-core'
+import { bigint, check, timestamp, type AnyPgColumn } from 'drizzle-orm/pg-core'
 import { CURRENCIES } from '../../../shared/constants/currencies'
 import { LOCALES } from '../../../shared/constants/locales'
 
 export const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow()
 export const updatedAt = () =>
   timestamp({ withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date())
+
+/** Columns every synced table carries; `serverSeq` is reserved from the household counter. */
+export const syncColumns = () => ({
+  serverSeq: bigint({ mode: 'number' }).notNull(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+  deletedAt: timestamp({ withTimezone: true }),
+})
 
 // DDL cannot contain bind parameters, so the literals are inlined. Values come from
 // our own constants, never from user input.
