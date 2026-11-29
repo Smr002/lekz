@@ -4,17 +4,14 @@ const categories = useCategories()
 const form = useCategoryForm()
 const formKey = ref(0)
 
-onMounted(categories.load)
-
 async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<void> {
   if (await form.submit(values)) formKey.value++
 }
 </script>
 
 <template>
-  <main class="mx-auto max-w-md space-y-6 p-6">
-    <h1 class="text-2xl font-semibold">{{ t('categories.title') }}</h1>
-    <p v-if="categories.errorMessage.value" role="alert" class="text-red-600">{{ categories.errorMessage.value }}</p>
+  <IosPage :title="t('categories.title')">
+    <p v-if="categories.errorMessage.value" role="alert" class="text-danger">{{ categories.errorMessage.value }}</p>
     <CategoryList
       :title="t('categories.kinds.expense')"
       :categories="categories.expenseCategories.value"
@@ -30,7 +27,7 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
       @remove="categories.remove"
     />
     <section v-if="categories.canManage.value" class="space-y-3">
-      <h2 class="text-lg font-medium">{{ t('categories.add') }}</h2>
+      <h2 class="px-1 text-[13px] uppercase tracking-wide text-secondary">{{ t('categories.add') }}</h2>
       <CategoryForm
         :key="formKey"
         :pending="form.pending.value"
@@ -39,5 +36,5 @@ async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<
         @submit="handleSubmit"
       />
     </section>
-  </main>
+  </IosPage>
 </template>

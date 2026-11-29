@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { formatMinor } from '#shared/money/format-amount'
 import type { WalletDto } from '#shared/types/wallet'
 
 const props = defineProps<{ wallet: WalletDto; canManage: boolean }>()
 const emit = defineEmits<{ rename: [name: string]; archive: []; unarchive: [] }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
+const { money } = useFormat()
 const isEditing = ref(false)
 const draftName = ref(props.wallet.name)
 
@@ -16,26 +16,21 @@ function saveName(): void {
 </script>
 
 <template>
-  <li class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-3">
-    <div class="min-w-0">
-      <form v-if="isEditing" class="flex gap-2" @submit.prevent="saveName">
-        <input v-model="draftName" class="min-w-0 rounded border border-gray-300 px-2 py-1" :aria-label="t('wallets.fields.name')">
-        <button type="submit" class="text-sm font-medium text-emerald-700">{{ t('common.save') }}</button>
-      </form>
-      <template v-else>
-        <p class="truncate font-medium">{{ wallet.name }}</p>
-        <p class="text-sm text-gray-600">
-          {{ formatMinor(wallet.openingBalanceMinor, wallet.currency, locale) }}
-          · {{ wallet.isShared ? t('wallets.shared') : t('wallets.private') }}
-        </p>
-      </template>
+  <div>
+    <form v-if="isEditing" class="flex min-h-[44px] items-center gap-3 px-4 py-2" @submit.prevent="saveName">
+      <input v-model="draftName" class="min-w-0 flex-1 bg-transparent text-[17px] outline-none" :aria-label="t('wallets.fields.name')">
+      <button type="submit" class="text-[17px] font-semibold text-accent">{{ t('common.save') }}</button>
+    </form>
+    <IosRow
+      v-else
+      :title="wallet.name"
+      :subtitle="wallet.isShared ? t('wallets.shared') : t('wallets.private')"
+      :value="money(wallet.openingBalanceMinor, wallet.currency)"
+    />
+    <div v-if="canManage && !isEditing" class="flex gap-5 px-4 pb-2 text-[15px]">
+      <button type="button" class="text-accent" @click="isEditing = true">{{ t('common.rename') }}</button>
+      <button v-if="wallet.archivedAt === null" type="button" class="text-secondary" @click="emit('archive')">{{ t('wallets.archive') }}</button>
+      <button v-else type="button" class="text-secondary" @click="emit('unarchive')">{{ t('wallets.unarchive') }}</button>
     </div>
-    <div v-if="canManage && !isEditing" class="flex shrink-0 gap-3 text-sm">
-      <button type="button" class="text-emerald-700" @click="isEditing = true">{{ t('common.rename') }}</button>
-      <button v-if="wallet.archivedAt === null" type="button" class="text-gray-600" @click="emit('archive')">
-        {{ t('wallets.archive') }}
-      </button>
-      <button v-else type="button" class="text-gray-600" @click="emit('unarchive')">{{ t('wallets.unarchive') }}</button>
-    </div>
-  </li>
+  </div>
 </template>

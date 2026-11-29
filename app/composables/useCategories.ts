@@ -1,11 +1,10 @@
 import { can } from '#shared/authorization/can'
 import type { CreateCategoryInput, UpdateCategoryInput } from '#shared/schemas/category'
-import type { CategoryDto } from '#shared/types/category'
 
 export function useCategories() {
-  const { current, ensureLoaded } = useHouseholds()
-  const store = useCategoryStore()
-  const { categories } = storeToRefs(store)
+  const { current } = useHouseholds()
+  const { categories } = useReferenceData()
+  const { syncNow } = useSync()
   const { pending, errorMessage, run } = useApiAction()
 
   const canManage = computed(() => current.value !== null && can(current.value.role, 'category:manage'))
@@ -17,30 +16,16 @@ export function useCategories() {
     return categoryId ? `${base}/${categoryId}` : base
   }
 
-  async function load(): Promise<void> {
-    await ensureLoaded()
-    if (!current.value) return
-    const result = await run(() => $fetch<CategoryDto[]>(endpoint()))
-    if (result.ok) store.setCategories(result.value)
-  }
-
-  async function create(input: CreateCategoryInput): Promise<boolean> {
-    const result = await run(() => $fetch<CategoryDto>(endpoint(), { method: 'POST', body: input }))
-    if (result.ok) store.upsert(result.value)
+  async function send(action: () => Promise<unknown>): Promise<boolean> {
+    const result = await run(action)
+    if (result.ok) await syncNow()
     return result.ok
   }
 
-  async function rename(categoryId: string, input: UpdateCategoryInput): Promise<boolean> {
-    const result = await run(() => $fetch<CategoryDto>(endpoint(categoryId), { method: 'PATCH', body: input }))
-    if (result.ok) store.upsert(result.value)
-    return result.ok
-  }
+  const create = (input: CreateCategoryInput) => send(() => $fetch(endpoint(), { method: 'POST', body: input }))
+  const rename = (categoryId: string, input: UpdateCategoryInput) =>
+    send(() => $fetch(endpoint(categoryId), { method: 'PATCH', body: input }))
+  const remove = (categoryId: string) => send(() => $fetch(endpoint(categoryId), { method: 'DELETE' }))
 
-  async function remove(categoryId: string): Promise<boolean> {
-    const result = await run(() => $fetch(endpoint(categoryId), { method: 'DELETE' }))
-    if (result.ok) store.remove(categoryId)
-    return result.ok
-  }
-
-  return { expenseCategories, incomeCategories, pending, errorMessage, canManage, load, create, rename, remove }
+  return { expenseCategories, incomeCategories, pending, errorMessage, canManage, create, rename, remove }
 }

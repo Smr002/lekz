@@ -8,7 +8,10 @@
     "save": "Ruaj",
     "rename": "Riemërto",
     "delete": "Fshi",
-    "confirm": "Konfirmo"
+    "confirm": "Konfirmo",
+    "close": "Mbyll",
+    "previous": "Para",
+    "next": "Pas"
   },
   "roles": {
     "admin": "Administrator",
@@ -46,7 +49,8 @@
     "password": "Fjalëkalimi duhet të ketë të paktën {min} karaktere.",
     "amount": "Shkruaj një shumë si 1500 ose 1500,50.",
     "walletName": "Shkruaj emrin e portofolit.",
-    "categoryName": "Shkruaj emrin e kategorisë."
+    "categoryName": "Shkruaj emrin e kategorisë.",
+    "invalidField": "Vlera nuk është e vlefshme."
   },
   "errors": {
     "UNAUTHENTICATED": "Duhet të hysh në llogari.",
@@ -60,7 +64,14 @@
   "nav": {
     "home": "Kreu",
     "wallets": "Portofolat",
-    "categories": "Kategoritë"
+    "categories": "Kategoritë",
+    "transactions": "Transaksionet",
+    "reports": "Raportet",
+    "more": "Më shumë",
+    "budgets": "Buxhetet",
+    "recurring": "Të përsëritura",
+    "members": "Anëtarët",
+    "settings": "Cilësimet"
   },
   "wallets": {
     "title": "Portofolat",
@@ -88,5 +99,34 @@
       "name": "Emri",
       "kind": "Lloji"
     }
+  },
+  "transactions": {
+    "empty": "Asnjë transaksion këtë muaj.",
+    "placeholder": "p.sh. kafe 300",
+    "uncategorized": "Pa kategori",
+    "autoCategory": "Automatike",
+    "category": "Kategoria",
+    "wallet": "Portofoli",
+    "amount": "Shuma",
+    "type": "Lloji",
+    "note": "Shënim",
+    "date": "Data",
+    "edit": "Transaksioni",
+    "save": "Shto",
+    "seeAll": "Shiko të gjitha",
+    "makePrivate": "Privat (vetëm unë)",
+    "private": "Privat",
+    "readOnly": "Nuk ke leje ta ndryshosh këtë transaksion.",
+    "problem": {
+      "amount": "Shto një shumë, p.sh. 300.",
+      "wallet": "Nuk ka portofol në këtë monedhë."
+    }
+  },
+  "sync": {
+    "offline": "Pa lidhje · prek për të provuar",
+    "waiting": "Duke pritur sinkronizimin",
+    "pending": "Në pritje",
+    "pendingCount": "{count} në pritje",
+    "rejected": "{count} ndryshime u refuzuan nga serveri. Prek për ta mbyllur."
   }
 }

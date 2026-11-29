@@ -16,7 +16,7 @@ const kindOptions = computed(() => CATEGORY_KINDS.map((value) => ({ value, label
   <form class="space-y-4" novalidate @submit.prevent="emit('submit', { name, kind })">
     <UiTextField v-model="name" :label="t('categories.fields.name')" :error="nameError ?? undefined" />
     <UiSelect v-model="kind" :label="t('categories.fields.kind')" :options="kindOptions" />
-    <p v-if="formError" role="alert" class="text-sm text-red-600">{{ formError }}</p>
+    <p v-if="formError" role="alert" class="text-[13px] text-danger">{{ formError }}</p>
     <UiButton type="submit" :loading="pending">{{ t('categories.add') }}</UiButton>
   </form>
 </template>

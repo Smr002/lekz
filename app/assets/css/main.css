@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --color-canvas: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-label: #000000;
+  --color-secondary: #6c6c70;
+  --color-separator: #e5e5ea;
+  --color-accent: #007aff;
+  --color-danger: #ff3b30;
+  --color-success: #34c759;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #000000;
+    --color-surface: #1c1c1e;
+    --color-label: #ffffff;
+    --color-secondary: #98989f;
+    --color-separator: #38383a;
+    --color-accent: #0a84ff;
+    --color-danger: #ff453a;
+    --color-success: #30d158;
+  }
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-label);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+/* 16px minimum stops iOS Safari from zooming into focused fields. */
+input,
+select,
+textarea {
+  font-size: 1rem;
+}

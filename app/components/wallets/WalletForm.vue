@@ -30,7 +30,7 @@ const canChooseSharing = computed(() => props.canCreateShared && props.canCreate
       <input v-model="isShared" type="checkbox">
       {{ t('wallets.fields.shared') }}
     </label>
-    <p v-if="formError" role="alert" class="text-sm text-red-600">{{ formError }}</p>
+    <p v-if="formError" role="alert" class="text-[13px] text-danger">{{ formError }}</p>
     <UiButton type="submit" :loading="pending">{{ t('wallets.add') }}</UiButton>
   </form>
 </template>

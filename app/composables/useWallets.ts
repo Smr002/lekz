@@ -4,15 +4,14 @@ import type { WalletDto } from '#shared/types/wallet'
 
 export function useWallets() {
   const { user } = useAuth()
-  const { current, ensureLoaded } = useHouseholds()
-  const store = useWalletStore()
-  const { wallets } = storeToRefs(store)
+  const { current } = useHouseholds()
+  const { wallets, activeWallets } = useReferenceData()
+  const { syncNow } = useSync()
   const { pending, errorMessage, run } = useApiAction()
 
   const role = computed(() => current.value?.role ?? null)
   const canCreateShared = computed(() => role.value !== null && canCreateWallet(role.value, true))
   const canCreatePrivate = computed(() => role.value !== null && canCreateWallet(role.value, false))
-  const activeWallets = computed(() => wallets.value.filter((wallet) => wallet.archivedAt === null))
   const archivedWallets = computed(() => wallets.value.filter((wallet) => wallet.archivedAt !== null))
 
   function canManage(wallet: WalletDto): boolean {
@@ -24,35 +23,16 @@ export function useWallets() {
     return walletId ? `${base}/${walletId}` : base
   }
 
-  async function load(): Promise<void> {
-    await ensureLoaded()
-    if (!current.value) return
-    const result = await run(() => $fetch<WalletDto[]>(endpoint()))
-    if (result.ok) store.setWallets(result.value)
-  }
-
-  async function create(input: CreateWalletInput): Promise<boolean> {
-    const result = await run(() => $fetch<WalletDto>(endpoint(), { method: 'POST', body: input }))
-    if (result.ok) store.upsert(result.value)
+  /** The server answers; a sync then brings the change into the local database. */
+  async function send(action: () => Promise<unknown>): Promise<boolean> {
+    const result = await run(action)
+    if (result.ok) await syncNow()
     return result.ok
   }
 
-  async function update(walletId: string, patch: UpdateWalletInput): Promise<boolean> {
-    const result = await run(() => $fetch<WalletDto>(endpoint(walletId), { method: 'PATCH', body: patch }))
-    if (result.ok) store.upsert(result.value)
-    return result.ok
-  }
+  const create = (input: CreateWalletInput) => send(() => $fetch(endpoint(), { method: 'POST', body: input }))
+  const update = (walletId: string, patch: UpdateWalletInput) =>
+    send(() => $fetch(endpoint(walletId), { method: 'PATCH', body: patch }))
 
-  return {
-    activeWallets,
-    archivedWallets,
-    pending,
-    errorMessage,
-    canCreateShared,
-    canCreatePrivate,
-    canManage,
-    load,
-    create,
-    update,
-  }
+  return { activeWallets, archivedWallets, pending, errorMessage, canCreateShared, canCreatePrivate, canManage, create, update }
 }

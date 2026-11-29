@@ -1,3 +1,5 @@
+import { ROUTES } from '#shared/constants/routes'
+import { closeAndDeleteDb, openDb } from '~/db/lekz-db'
 import type { SignInInput, SignUpInput } from '#shared/schemas/auth'
 import type { SessionUser } from '#shared/schemas/session'
 
@@ -23,6 +25,7 @@ export function useAuth() {
   function setUser(next: SessionUser | null): void {
     user.value = next
     writeCachedUser(next)
+    if (next) openDb(next.id)
   }
 
   function messageFor(error: AuthClientError): string {
@@ -31,14 +34,20 @@ export function useAuth() {
     return t(isUnreachable(error) ? 'errors.NETWORK' : 'errors.INTERNAL')
   }
 
+  function restoreFromCache(): void {
+    const cached = readCachedUser()
+    user.value = cached
+    if (cached) openDb(cached.id)
+  }
+
   /** A failed check caused by the network must not sign the user out. */
   async function restoreSession(): Promise<void> {
     try {
       const { data, error } = await authClient.getSession()
-      if (error && isUnreachable(error)) user.value = readCachedUser()
+      if (error && isUnreachable(error)) restoreFromCache()
       else setUser(data ? { id: data.user.id, name: data.user.name, email: data.user.email } : null)
     } catch {
-      user.value = readCachedUser()
+      restoreFromCache()
     }
     isRestored.value = true
   }
@@ -64,6 +73,9 @@ export function useAuth() {
       // Sign out locally even when the server cannot be reached.
       setUser(null)
       resetUserStores()
+      // Leave the screens that read the database before deleting it.
+      await navigateTo(ROUTES.login)
+      await closeAndDeleteDb()
     }
   }
 

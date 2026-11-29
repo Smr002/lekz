@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { WalletDto } from '#shared/types/wallet'
 
-defineProps<{ wallets: WalletDto[]; canManage: (wallet: WalletDto) => boolean }>()
+defineProps<{ title?: string; wallets: WalletDto[]; canManage: (wallet: WalletDto) => boolean }>()
 const emit = defineEmits<{
   rename: [walletId: string, name: string]
   archive: [walletId: string]
@@ -10,7 +10,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <ul class="space-y-2">
+  <IosGroup v-if="wallets.length > 0" :title="title">
     <WalletListItem
       v-for="wallet in wallets"
       :key="wallet.id"
@@ -20,5 +20,5 @@ const emit = defineEmits<{
       @archive="emit('archive', wallet.id)"
       @unarchive="emit('unarchive', wallet.id)"
     />
-  </ul>
+  </IosGroup>
 </template>

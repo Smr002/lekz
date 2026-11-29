@@ -8,12 +8,11 @@ const { pending, formError, fieldErrors, submit } = useLoginForm()
 </script>
 
 <template>
-  <main class="mx-auto max-w-sm space-y-6 p-6">
-    <h1 class="text-2xl font-semibold">{{ t('auth.login.title') }}</h1>
+  <IosPage :title="t('auth.login.title')">
     <AuthLoginForm :pending="pending" :form-error="formError" :field-errors="fieldErrors" @submit="submit" />
-    <p class="text-sm">
+    <p class="text-center text-[15px]">
       {{ t('auth.login.noAccount') }}
-      <NuxtLink :to="ROUTES.signup" class="font-medium text-emerald-700">{{ t('auth.signup.title') }}</NuxtLink>
+      <NuxtLink :to="ROUTES.signup" class="font-semibold text-accent">{{ t('auth.signup.title') }}</NuxtLink>
     </p>
-  </main>
+  </IosPage>
 </template>

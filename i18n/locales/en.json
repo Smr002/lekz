@@ -8,7 +8,10 @@
     "save": "Save",
     "rename": "Rename",
     "delete": "Delete",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next"
   },
   "roles": {
     "admin": "Admin",
@@ -46,7 +49,8 @@
     "password": "The password must have at least {min} characters.",
     "amount": "Enter an amount like 1500 or 1500.50.",
     "walletName": "Enter the wallet name.",
-    "categoryName": "Enter the category name."
+    "categoryName": "Enter the category name.",
+    "invalidField": "This value is not valid."
   },
   "errors": {
     "UNAUTHENTICATED": "You need to sign in.",
@@ -60,7 +64,14 @@
   "nav": {
     "home": "Home",
     "wallets": "Wallets",
-    "categories": "Categories"
+    "categories": "Categories",
+    "transactions": "Transactions",
+    "reports": "Reports",
+    "more": "More",
+    "budgets": "Budgets",
+    "recurring": "Recurring",
+    "members": "Members",
+    "settings": "Settings"
   },
   "wallets": {
     "title": "Wallets",
@@ -88,5 +99,34 @@
       "name": "Name",
       "kind": "Type"
     }
+  },
+  "transactions": {
+    "empty": "No transactions this month.",
+    "placeholder": "e.g. coffee 300",
+    "uncategorized": "Uncategorized",
+    "autoCategory": "Automatic",
+    "category": "Category",
+    "wallet": "Wallet",
+    "amount": "Amount",
+    "type": "Type",
+    "note": "Note",
+    "date": "Date",
+    "edit": "Transaction",
+    "save": "Add",
+    "seeAll": "See all",
+    "makePrivate": "Private (only me)",
+    "private": "Private",
+    "readOnly": "You are not allowed to change this transaction.",
+    "problem": {
+      "amount": "Add an amount, e.g. 300.",
+      "wallet": "There is no wallet in this currency."
+    }
+  },
+  "sync": {
+    "offline": "Offline · tap to retry",
+    "waiting": "Waiting to sync",
+    "pending": "Pending",
+    "pendingCount": "{count} pending",
+    "rejected": "{count} changes were rejected by the server. Tap to dismiss."
   }
 }

@@ -23,7 +23,7 @@ const password = ref('')
       autocomplete="current-password"
       :error="fieldErrors.password"
     />
-    <p v-if="formError" role="alert" class="text-sm text-red-600">{{ formError }}</p>
+    <p v-if="formError" role="alert" class="text-[13px] text-danger">{{ formError }}</p>
     <UiButton type="submit" :loading="pending">{{ t('auth.login.submit') }}</UiButton>
   </form>
 </template>
