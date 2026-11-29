@@ -1,4 +1,4 @@
-import { and, asc, eq, isNull, or } from 'drizzle-orm'
+import { and, asc, eq, gt, isNull, lte, or } from 'drizzle-orm'
 import { useDb, type DbExecutor } from '../db/client'
 import { wallets } from '../db/schema'
 
@@ -45,4 +45,28 @@ export async function updateWalletRow(
     .where(and(eq(wallets.householdId, householdId), eq(wallets.id, walletId)))
     .returning()
   return wallet
+}
+
+/** Rows changed in (cursor, maxSeq], deleted ones included so clients learn about tombstones. */
+export async function listWalletsForPull(
+  householdId: string,
+  userId: string,
+  cursor: number,
+  maxSeq: number,
+  limit: number,
+  executor: DbExecutor = useDb(),
+): Promise<WalletRow[]> {
+  return executor
+    .select()
+    .from(wallets)
+    .where(
+      and(
+        eq(wallets.householdId, householdId),
+        gt(wallets.serverSeq, cursor),
+        lte(wallets.serverSeq, maxSeq),
+        or(eq(wallets.isShared, true), eq(wallets.ownerId, userId)),
+      ),
+    )
+    .orderBy(asc(wallets.serverSeq))
+    .limit(limit)
 }

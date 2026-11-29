@@ -1,1 +1,3 @@
-export default defineEventHandler((event) => getAuth().handler(toWebRequest(event)))
+export default defineEventHandler((event) =>
+  getAuth().handler(toWebRequest(event)),
+);

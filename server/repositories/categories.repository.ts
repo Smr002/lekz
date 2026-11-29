@@ -1,4 +1,4 @@
-import { and, asc, eq, isNull } from 'drizzle-orm'
+import { and, asc, eq, gt, isNull, lte } from 'drizzle-orm'
 import { useDb, type DbExecutor } from '../db/client'
 import { categories } from '../db/schema'
 
@@ -38,4 +38,20 @@ export async function updateCategoryRow(
     .where(and(eq(categories.householdId, householdId), eq(categories.id, categoryId)))
     .returning()
   return category
+}
+
+/** Rows changed in (cursor, maxSeq], deleted ones included so clients learn about tombstones. */
+export async function listCategoriesForPull(
+  householdId: string,
+  cursor: number,
+  maxSeq: number,
+  limit: number,
+  executor: DbExecutor = useDb(),
+): Promise<CategoryRow[]> {
+  return executor
+    .select()
+    .from(categories)
+    .where(and(eq(categories.householdId, householdId), gt(categories.serverSeq, cursor), lte(categories.serverSeq, maxSeq)))
+    .orderBy(asc(categories.serverSeq))
+    .limit(limit)
 }
