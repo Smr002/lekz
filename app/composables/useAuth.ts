@@ -18,7 +18,8 @@ function isUnreachable(error: AuthClientError): boolean {
 }
 
 export function useAuth() {
-  const { t, te } = useI18n()
+  // useAuth also runs inside the route middleware, where useI18n() is not allowed, so use the app instance.
+  const { $i18n } = useNuxtApp()
   const user = useState<SessionUser | null>('auth-user', () => null)
   const isRestored = useState('auth-restored', () => false)
 
@@ -30,8 +31,8 @@ export function useAuth() {
 
   function messageFor(error: AuthClientError): string {
     const key = `auth.errors.${error.code}`
-    if (error.code && te(key)) return t(key)
-    return t(isUnreachable(error) ? 'errors.NETWORK' : 'errors.INTERNAL')
+    if (error.code && $i18n.te(key)) return $i18n.t(key)
+    return $i18n.t(isUnreachable(error) ? 'errors.NETWORK' : 'errors.INTERNAL')
   }
 
   function restoreFromCache(): void {
