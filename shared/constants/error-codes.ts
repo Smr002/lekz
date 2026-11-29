@@ -3,6 +3,7 @@ export const ERROR_CODES = [
   'FORBIDDEN',
   'NOT_FOUND',
   'CONFLICT',
+  'RESYNC_REQUIRED',
   'VALIDATION_FAILED',
   'INTERNAL',
 ] as const

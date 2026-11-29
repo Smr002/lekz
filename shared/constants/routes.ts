@@ -1,7 +1,15 @@
 export const ROUTES = {
   home: '/',
+  transactions: '/transactions',
+  reports: '/reports',
+  more: '/more',
   wallets: '/wallets',
   categories: '/categories',
+  budgets: '/budgets',
+  recurring: '/recurring',
+  members: '/members',
+  settings: '/settings',
+  join: '/join',
   login: '/login',
   signup: '/signup',
 } as const
