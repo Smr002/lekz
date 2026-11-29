@@ -4,7 +4,8 @@ const recurring = useRecurring()
 const form = useRecurringForm()
 const formKey = ref(0)
 
-onMounted(recurring.load)
+// The household may still be loading when the page opens, so load again once it is known.
+watch(() => recurring.householdId.value, () => recurring.load(), { immediate: true })
 
 async function handleSubmit(values: Parameters<typeof form.submit>[0]): Promise<void> {
   if (await form.submit(values)) formKey.value++

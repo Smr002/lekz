@@ -49,5 +49,7 @@ export function useMembers() {
 
   const linkFor = (token: string): string => `${window.location.origin}${ROUTES.join}?token=${encodeURIComponent(token)}`
 
-  return { members, invitations, canManage, pending, errorMessage, load, changeRole, remove, invite, revoke, linkFor }
+  const householdId = computed(() => current.value?.id ?? null)
+
+  return { householdId, members, invitations, canManage, pending, errorMessage, load, changeRole, remove, invite, revoke, linkFor }
 }

@@ -37,5 +37,7 @@ export function useRecurring() {
     if (result.ok) await load()
   }
 
-  return { rules, canCreate, canDelete, pending, errorMessage, load, create, remove }
+  const householdId = computed(() => current.value?.id ?? null)
+
+  return { householdId, rules, canCreate, canDelete, pending, errorMessage, load, create, remove }
 }
