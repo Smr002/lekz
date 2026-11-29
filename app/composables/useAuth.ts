@@ -1,0 +1,71 @@
+import type { SignInInput, SignUpInput } from '#shared/schemas/auth'
+import type { SessionUser } from '#shared/schemas/session'
+
+const SERVER_ERROR_MIN_STATUS = 500
+const NO_RESPONSE_STATUS = 0
+
+export type AuthResult = { ok: true } | { ok: false; message: string }
+
+interface AuthClientError {
+  status: number
+  code?: string
+}
+
+function isUnreachable(error: AuthClientError): boolean {
+  return error.status === NO_RESPONSE_STATUS || error.status >= SERVER_ERROR_MIN_STATUS
+}
+
+export function useAuth() {
+  const { t, te } = useI18n()
+  const user = useState<SessionUser | null>('auth-user', () => null)
+  const isRestored = useState('auth-restored', () => false)
+
+  function setUser(next: SessionUser | null): void {
+    user.value = next
+    writeCachedUser(next)
+  }
+
+  function messageFor(error: AuthClientError): string {
+    const key = `auth.errors.${error.code}`
+    if (error.code && te(key)) return t(key)
+    return t(isUnreachable(error) ? 'errors.NETWORK' : 'errors.INTERNAL')
+  }
+
+  /** A failed check caused by the network must not sign the user out. */
+  async function restoreSession(): Promise<void> {
+    try {
+      const { data, error } = await authClient.getSession()
+      if (error && isUnreachable(error)) user.value = readCachedUser()
+      else setUser(data ? { id: data.user.id, name: data.user.name, email: data.user.email } : null)
+    } catch {
+      user.value = readCachedUser()
+    }
+    isRestored.value = true
+  }
+
+  async function signIn(input: SignInInput): Promise<AuthResult> {
+    const { data, error } = await authClient.signIn.email(input)
+    if (error || !data) return { ok: false, message: messageFor(error ?? { status: SERVER_ERROR_MIN_STATUS }) }
+    setUser({ id: data.user.id, name: data.user.name, email: data.user.email })
+    return { ok: true }
+  }
+
+  async function signUp(input: SignUpInput): Promise<AuthResult> {
+    const { data, error } = await authClient.signUp.email(input)
+    if (error || !data) return { ok: false, message: messageFor(error ?? { status: SERVER_ERROR_MIN_STATUS }) }
+    setUser({ id: data.user.id, name: data.user.name, email: data.user.email })
+    return { ok: true }
+  }
+
+  async function signOut(): Promise<void> {
+    try {
+      await authClient.signOut()
+    } finally {
+      // Sign out locally even when the server cannot be reached.
+      setUser(null)
+      useHouseholdStore().reset()
+    }
+  }
+
+  return { user, isRestored, restoreSession, signIn, signUp, signOut }
+}

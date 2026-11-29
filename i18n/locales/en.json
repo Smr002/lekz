@@ -3,11 +3,50 @@
     "name": "Lekz",
     "tagline": "Money management for you and your family"
   },
+  "common": {
+    "loading": "Loading…"
+  },
+  "roles": {
+    "admin": "Admin",
+    "member": "Member",
+    "viewer": "Viewer"
+  },
+  "auth": {
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password"
+    },
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "noAccount": "No account yet?"
+    },
+    "signup": {
+      "title": "Create account",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
+    },
+    "signOut": "Sign out",
+    "errors": {
+      "INVALID_EMAIL_OR_PASSWORD": "Wrong email or password.",
+      "INVALID_EMAIL": "The email is not valid.",
+      "USER_ALREADY_EXISTS": "This email is already registered.",
+      "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "This email is already registered. Use another one.",
+      "PASSWORD_TOO_SHORT": "The password is too short."
+    }
+  },
+  "validation": {
+    "name": "Enter your name.",
+    "email": "Enter a valid email.",
+    "password": "The password must have at least {min} characters."
+  },
   "errors": {
     "UNAUTHENTICATED": "You need to sign in.",
     "FORBIDDEN": "You are not allowed to do this.",
     "NOT_FOUND": "Not found.",
     "VALIDATION_FAILED": "The data is not valid.",
-    "INTERNAL": "Something went wrong. Please try again."
+    "INTERNAL": "Something went wrong. Please try again.",
+    "NETWORK": "Cannot reach the server. Check your connection."
   }
 }

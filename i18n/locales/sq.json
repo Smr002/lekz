@@ -3,11 +3,50 @@
     "name": "Lekz",
     "tagline": "Menaxhimi i parave për ty dhe familjen"
   },
+  "common": {
+    "loading": "Duke u ngarkuar…"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "member": "Anëtar",
+    "viewer": "Vëzhgues"
+  },
+  "auth": {
+    "fields": {
+      "name": "Emri",
+      "email": "Email",
+      "password": "Fjalëkalimi"
+    },
+    "login": {
+      "title": "Hyr",
+      "submit": "Hyr",
+      "noAccount": "Nuk ke llogari?"
+    },
+    "signup": {
+      "title": "Krijo llogari",
+      "submit": "Krijo llogari",
+      "haveAccount": "Ke tashmë një llogari?"
+    },
+    "signOut": "Dil",
+    "errors": {
+      "INVALID_EMAIL_OR_PASSWORD": "Email-i ose fjalëkalimi është i gabuar.",
+      "INVALID_EMAIL": "Email-i nuk është i vlefshëm.",
+      "USER_ALREADY_EXISTS": "Ky email është i regjistruar.",
+      "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Ky email është i regjistruar. Përdor një tjetër.",
+      "PASSWORD_TOO_SHORT": "Fjalëkalimi është shumë i shkurtër."
+    }
+  },
+  "validation": {
+    "name": "Shkruaj emrin.",
+    "email": "Shkruaj një email të vlefshëm.",
+    "password": "Fjalëkalimi duhet të ketë të paktën {min} karaktere."
+  },
   "errors": {
     "UNAUTHENTICATED": "Duhet të hysh në llogari.",
     "FORBIDDEN": "Nuk ke leje për këtë veprim.",
     "NOT_FOUND": "Nuk u gjet.",
     "VALIDATION_FAILED": "Të dhënat nuk janë të sakta.",
-    "INTERNAL": "Ndodhi një gabim. Provo përsëri."
+    "INTERNAL": "Ndodhi një gabim. Provo përsëri.",
+    "NETWORK": "Nuk ka lidhje me serverin. Kontrollo internetin."
   }
 }
