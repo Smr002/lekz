@@ -6,6 +6,7 @@ Items marked **later** are designed but not built yet.
 ## Conventions
 
 - Primary keys are `uuid`, generated in the app (UUIDv7). No DB default.
+  Exception: the four better-auth tables use `defaultRandom()`, because with `generateId: "uuid"` better-auth leaves ids to the database.
 - Money is `bigint` minor units (`amount_minor`), always positive. Direction comes from `type`.
 - Currencies come from `shared/constants/currencies.ts` (`ALL`, `EUR`, `USD`). Columns are `text`
   with a check built from that constant. Adding a currency means one migration that updates the check.
