@@ -1,0 +1,13 @@
+{
+  "app": {
+    "name": "Lekz",
+    "tagline": "Menaxhimi i parave për ty dhe familjen"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Duhet të hysh në llogari.",
+    "FORBIDDEN": "Nuk ke leje për këtë veprim.",
+    "NOT_FOUND": "Nuk u gjet.",
+    "VALIDATION_FAILED": "Të dhënat nuk janë të sakta.",
+    "INTERNAL": "Ndodhi një gabim. Provo përsëri."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "app": {
+    "name": "Lekz",
+    "tagline": "Money management for you and your family"
+  },
+  "errors": {
+    "UNAUTHENTICATED": "You need to sign in.",
+    "FORBIDDEN": "You are not allowed to do this.",
+    "NOT_FOUND": "Not found.",
+    "VALIDATION_FAILED": "The data is not valid.",
+    "INTERNAL": "Something went wrong. Please try again."
+  }
+}
